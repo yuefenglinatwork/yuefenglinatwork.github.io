@@ -16,7 +16,7 @@
       property="og:description"
       content="2027 客服處尾牙邀請函｜1/7(四) 17:30 島語・台北大巨蛋，誠摯邀請您一同歡聚。"
     />
-    <!-- OG 圖與頁面放同一層（og.png 由 img.html 匯出），社群平台要絕對網址 -->
+
     <meta
       property="og:url"
       content="https://yuefenglinatwork.github.io/20270107/"
@@ -30,7 +30,7 @@
     <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content="羊羊的益｜2027 客服處尾牙" />
     <meta name="twitter:card" content="summary_large_image" />
-    <!-- favicon：遊戲金幣（金 #f6cf7a、墨線 #1d1414、方孔 #a8421c），內嵌 SVG -->
+
     <link
       rel="icon"
       type="image/svg+xml"
@@ -52,7 +52,7 @@
         rel="stylesheet"
       />
     </noscript>
-    <!-- 樣式直接內嵌（原 Tailwind 產出，已不需另外 build；要改樣式就改這裡） -->
+
     <style>
       *,
       ::before,
@@ -164,26 +164,16 @@
         --tw-contain-style:  ;
       }
 
-      /*
-      ! tailwindcss v3.4.19 | MIT License | https://tailwindcss.com
-      */
-
-      /*
-      1. Prevent padding and border from affecting element width. (https://github.com/mozdevs/cssremedy/issues/4)
-      2. Allow adding a border to an element by just adding a border-width. (https://github.com/tailwindcss/tailwindcss/pull/116)
-      */
-
       *,
       ::before,
       ::after {
         box-sizing: border-box;
-        /* 1 */
+
         border-width: 0;
-        /* 2 */
+
         border-style: solid;
-        /* 2 */
+
         border-color: #e5e7eb;
-        /* 2 */
       }
 
       ::before,
@@ -191,76 +181,44 @@
         --tw-content: "";
       }
 
-      /*
-      1. Use a consistent sensible line-height in all browsers.
-      2. Prevent adjustments of font size after orientation changes in iOS.
-      3. Use a more readable tab size.
-      4. Use the user's configured `sans` font-family by default.
-      5. Use the user's configured `sans` font-feature-settings by default.
-      6. Use the user's configured `sans` font-variation-settings by default.
-      7. Disable tap highlights on iOS
-      */
-
       html,
       :host {
         line-height: 1.5;
-        /* 1 */
+
         -webkit-text-size-adjust: 100%;
-        /* 2 */
+
         -moz-tab-size: 4;
-        /* 3 */
+
         -o-tab-size: 4;
         tab-size: 4;
-        /* 3 */
-        font-family: "Chiron GoRound TC", sans-serif;
-        /* 4 */
-        font-feature-settings: normal;
-        /* 5 */
-        font-variation-settings: normal;
-        /* 6 */
-        -webkit-tap-highlight-color: transparent;
-        /* 7 */
-      }
 
-      /*
-      1. Remove the margin in all browsers.
-      2. Inherit line-height from `html` so users can set them as a class directly on the `html` element.
-      */
+        font-family: "Chiron GoRound TC", sans-serif;
+
+        font-feature-settings: normal;
+
+        font-variation-settings: normal;
+
+        -webkit-tap-highlight-color: transparent;
+      }
 
       body {
         margin: 0;
-        /* 1 */
-        line-height: inherit;
-        /* 2 */
-      }
 
-      /*
-      1. Add the correct height in Firefox.
-      2. Correct the inheritance of border color in Firefox. (https://bugzilla.mozilla.org/show_bug.cgi?id=190655)
-      3. Ensure horizontal rules are visible by default.
-      */
+        line-height: inherit;
+      }
 
       hr {
         height: 0;
-        /* 1 */
-        color: inherit;
-        /* 2 */
-        border-top-width: 1px;
-        /* 3 */
-      }
 
-      /*
-      Add the correct text decoration in Chrome, Edge, and Safari.
-      */
+        color: inherit;
+
+        border-top-width: 1px;
+      }
 
       abbr:where([title]) {
         -webkit-text-decoration: underline dotted;
         text-decoration: underline dotted;
       }
-
-      /*
-      Remove the default font size and weight for headings.
-      */
 
       h1,
       h2,
@@ -272,30 +230,15 @@
         font-weight: inherit;
       }
 
-      /*
-      Reset links to optimize for opt-in styling instead of opt-out.
-      */
-
       a {
         color: inherit;
         text-decoration: inherit;
       }
 
-      /*
-      Add the correct font weight in Edge and Safari.
-      */
-
       b,
       strong {
         font-weight: bolder;
       }
-
-      /*
-      1. Use the user's configured `mono` font-family by default.
-      2. Use the user's configured `mono` font-feature-settings by default.
-      3. Use the user's configured `mono` font-variation-settings by default.
-      4. Correct the odd `em` font sizing in all browsers.
-      */
 
       code,
       kbd,
@@ -304,26 +247,17 @@
         font-family:
           ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas,
           "Liberation Mono", "Courier New", monospace;
-        /* 1 */
-        font-feature-settings: normal;
-        /* 2 */
-        font-variation-settings: normal;
-        /* 3 */
-        font-size: 1em;
-        /* 4 */
-      }
 
-      /*
-      Add the correct font size in all browsers.
-      */
+        font-feature-settings: normal;
+
+        font-variation-settings: normal;
+
+        font-size: 1em;
+      }
 
       small {
         font-size: 80%;
       }
-
-      /*
-      Prevent `sub` and `sup` elements from affecting the line height in all browsers.
-      */
 
       sub,
       sup {
@@ -341,26 +275,13 @@
         top: -0.5em;
       }
 
-      /*
-      1. Remove text indentation from table contents in Chrome and Safari. (https://bugs.chromium.org/p/chromium/issues/detail?id=999088, https://bugs.webkit.org/show_bug.cgi?id=201297)
-      2. Correct table border color inheritance in all Chrome and Safari. (https://bugs.chromium.org/p/chromium/issues/detail?id=935729, https://bugs.webkit.org/show_bug.cgi?id=195016)
-      3. Remove gaps between table borders by default.
-      */
-
       table {
         text-indent: 0;
-        /* 1 */
-        border-color: inherit;
-        /* 2 */
-        border-collapse: collapse;
-        /* 3 */
-      }
 
-      /*
-      1. Change the font styles in all browsers.
-      2. Remove the margin in Firefox and Safari.
-      3. Remove default padding in all browsers.
-      */
+        border-color: inherit;
+
+        border-collapse: collapse;
+      }
 
       button,
       input,
@@ -368,40 +289,30 @@
       select,
       textarea {
         font-family: inherit;
-        /* 1 */
-        font-feature-settings: inherit;
-        /* 1 */
-        font-variation-settings: inherit;
-        /* 1 */
-        font-size: 100%;
-        /* 1 */
-        font-weight: inherit;
-        /* 1 */
-        line-height: inherit;
-        /* 1 */
-        letter-spacing: inherit;
-        /* 1 */
-        color: inherit;
-        /* 1 */
-        margin: 0;
-        /* 2 */
-        padding: 0;
-        /* 3 */
-      }
 
-      /*
-      Remove the inheritance of text transform in Edge and Firefox.
-      */
+        font-feature-settings: inherit;
+
+        font-variation-settings: inherit;
+
+        font-size: 100%;
+
+        font-weight: inherit;
+
+        line-height: inherit;
+
+        letter-spacing: inherit;
+
+        color: inherit;
+
+        margin: 0;
+
+        padding: 0;
+      }
 
       button,
       select {
         text-transform: none;
       }
-
-      /*
-      1. Correct the inability to style clickable types in iOS and Safari.
-      2. Remove default button styles.
-      */
 
       button,
       input:where([type="button"]),
@@ -409,91 +320,50 @@
       input:where([type="submit"]) {
         -webkit-appearance: button;
         appearance: button;
-        /* 1 */
-        background-color: transparent;
-        /* 2 */
-        background-image: none;
-        /* 2 */
-      }
 
-      /*
-      Use the modern Firefox focus style for all focusable elements.
-      */
+        background-color: transparent;
+
+        background-image: none;
+      }
 
       :-moz-focusring {
         outline: auto;
       }
 
-      /*
-      Remove the additional `:invalid` styles in Firefox. (https://github.com/mozilla/gecko-dev/blob/2f9eacd9d3d995c937b4251a5557d95d494c9be1/layout/style/res/forms.css#L728-L737)
-      */
-
       :-moz-ui-invalid {
         box-shadow: none;
       }
 
-      /*
-      Add the correct vertical alignment in Chrome and Firefox.
-      */
-
       progress {
         vertical-align: baseline;
       }
-
-      /*
-      Correct the cursor style of increment and decrement buttons in Safari.
-      */
 
       ::-webkit-inner-spin-button,
       ::-webkit-outer-spin-button {
         height: auto;
       }
 
-      /*
-      1. Correct the odd appearance in Chrome and Safari.
-      2. Correct the outline style in Safari.
-      */
-
       [type="search"] {
         -webkit-appearance: textfield;
         appearance: textfield;
-        /* 1 */
-        outline-offset: -2px;
-        /* 2 */
-      }
 
-      /*
-      Remove the inner padding in Chrome and Safari on macOS.
-      */
+        outline-offset: -2px;
+      }
 
       ::-webkit-search-decoration {
         -webkit-appearance: none;
       }
 
-      /*
-      1. Correct the inability to style clickable types in iOS and Safari.
-      2. Change font properties to `inherit` in Safari.
-      */
-
       ::-webkit-file-upload-button {
         -webkit-appearance: button;
         appearance: button;
-        /* 1 */
-        font: inherit;
-        /* 2 */
-      }
 
-      /*
-      Add the correct display in Chrome and Safari.
-      */
+        font: inherit;
+      }
 
       summary {
         display: list-item;
       }
-
-      /*
-      Removes the default spacing and border for appropriate elements.
-      */
 
       blockquote,
       dl,
@@ -528,65 +398,36 @@
         padding: 0;
       }
 
-      /*
-      Reset default styling for dialogs.
-      */
-
       dialog {
         padding: 0;
       }
-
-      /*
-      Prevent resizing textareas horizontally by default.
-      */
 
       textarea {
         resize: vertical;
       }
 
-      /*
-      1. Reset the default placeholder opacity in Firefox. (https://github.com/tailwindlabs/tailwindcss/issues/3300)
-      2. Set the default placeholder color to the user's configured gray 400 color.
-      */
-
       input::-moz-placeholder,
       textarea::-moz-placeholder {
         opacity: 1;
-        /* 1 */
+
         color: #9ca3af;
-        /* 2 */
       }
 
       input::placeholder,
       textarea::placeholder {
         opacity: 1;
-        /* 1 */
-        color: #9ca3af;
-        /* 2 */
-      }
 
-      /*
-      Set the default cursor for buttons.
-      */
+        color: #9ca3af;
+      }
 
       button,
       [role="button"] {
         cursor: pointer;
       }
 
-      /*
-      Make sure disabled buttons don't get the pointer cursor.
-      */
-
       :disabled {
         cursor: default;
       }
-
-      /*
-      1. Make replaced elements `display: block` by default. (https://github.com/mozdevs/cssremedy/issues/14)
-      2. Add `vertical-align: middle` to align replaced elements more sensibly by default. (https://github.com/jensimmons/cssremedy/issues/14#issuecomment-634934210)
-         This can trigger a poorly considered lint error in some tools but is included by design.
-      */
 
       img,
       svg,
@@ -599,17 +440,11 @@
         display: block;
       }
 
-      /*
-      Constrain images and videos to the parent width and preserve their intrinsic aspect ratio. (https://github.com/mozdevs/cssremedy/issues/14)
-      */
-
       img,
       video {
         max-width: 100%;
         height: auto;
       }
-
-      /* Make elements with the HTML hidden attribute stay hidden by default */
 
       [hidden]:where(:not([hidden="until-found"])) {
         display: none;
@@ -1472,14 +1307,10 @@
         word-break: keep-all;
       }
 
-      /* 宣紙紋理 */
-
       .xuan-paper {
         background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85 0.55' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.45 0 0 0 0 0.33 0 0 0 0 0.22 0 0 0 0.09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
         background-size: 260px 260px;
       }
-
-      /* 載入前占位 */
 
       #app[v-cloak] {
         min-height: 100vh;
@@ -1489,8 +1320,6 @@
       #app[v-cloak] > * {
         visibility: hidden;
       }
-
-      /* LOADING：四瓣菱花每次轉 90 度、停一下再轉（四瓣對稱，轉完接回起點看不出來） */
 
       html.is-loading {
         overflow: hidden;
@@ -1508,11 +1337,9 @@
         gap: 1.25rem;
         overflow: hidden;
         color: #fffdea;
-        /* 保險：程式沒執行到時，6 秒後自己消失 */
+
         animation: loader-bail 0.4s 6s forwards;
       }
-
-      /* 左右兩片布幕；右片疊在上面，平常蓋住左片的紙影，拉開才看得到 */
 
       .loader::before,
       .loader::after {
@@ -1549,7 +1376,6 @@
         transform: translateX(100%);
       }
 
-      /* 載入：角色手上的湯匙，轉一圈、停一下 */
       .loader-spoon {
         width: 1.6rem;
         height: 5.25rem;
@@ -1568,8 +1394,6 @@
           visibility: hidden;
         }
       }
-
-      /* 首屏底色 */
 
       .hero-festive {
         background-color: #d6221f;
@@ -1593,11 +1417,6 @@
           100% 100%;
       }
 
-      /* 變「億」後的光束（做法同「股東會紀念品」KV）：
-         扇形從地平線正中打開，一路張到兩側淡出；四層輪流，每 3.5 秒展開一道新的。
-         變「億」當下整組先快速張開（.sunburst 的 transition），之後才慢慢接續（負的 delay 讓各層一開始就錯開）。
-         高度由 placeSun() 設到地平線 */
-
       .sunburst {
         pointer-events: none;
         position: absolute;
@@ -1608,11 +1427,9 @@
 
       .sunburst.is-on {
         transform: none;
-        /* 等「億」翻出來才張開 */
+
         transition: transform 1.1s cubic-bezier(0.16, 0.84, 0.3, 1) 0.85s;
       }
-
-      /* 重來：光束往中間收合 */
 
       .sunburst.is-back {
         transform: scaleX(0);
@@ -1661,8 +1478,6 @@
         }
       }
 
-      /* 年度主題字「羊羊的益」：米白剪紙字＋右下紙影 */
-
       .theme-title {
         position: relative;
         isolation: isolate;
@@ -1672,8 +1487,6 @@
         white-space: nowrap;
         color: #fffdea;
       }
-
-      /* 標準字（SVG）：下層是外框＋厚度，上層是字面 */
 
       .theme-g {
         display: block;
@@ -1686,8 +1499,6 @@
       .theme-shade {
         fill: #7a0d10;
       }
-
-      /* 四個字沿弧線排開，圓心就是地平線上的光束中心 */
 
       .theme-ch {
         position: relative;
@@ -1718,8 +1529,6 @@
         --y: 0.1em;
         z-index: 0;
       }
-
-      /* 副標緞帶：兩端燕尾，下層是外框＋右下厚度的一整塊底（同標準字） */
 
       .kv-ribbon {
         position: relative;
@@ -1760,10 +1569,7 @@
         );
       }
 
-      /* 標準字版緞帶（主標下方）：字級只用來縮放燕尾與外框，字本身是 SVG */
-
       .kv-ribbon-g {
-        /* 與主標等比例：字級＝主標 0.155 倍，上距 2.4em ≈ 主標 0.37 倍（各尺寸一致） */
         font-size: calc(min(21.5vw, 22svh, 14.5rem) * 0.155);
         margin-top: 2.4em;
         line-height: 0;
@@ -1780,13 +1586,11 @@
 
       .ribbon-g .theme-shade {
         fill: #7a0d10;
-        /* 外框加粗：同色描邊（單位＝字形座標，1 字約 1000；斜接角同原外框） */
+
         stroke: #7a0d10;
         stroke-width: 28;
         stroke-linejoin: miter;
       }
-
-      /* 飛進「益」的金幣：疊在 Three.js 畫布（z-1）後面，從羊背後飛出來 */
 
       .kv-fly {
         border-radius: 50%;
@@ -1802,14 +1606,10 @@
         pointer-events: none;
       }
 
-      /* 遊戲畫布的底：地平線以下是素色地面 */
-
       .kv-stage {
         background: linear-gradient(#69130b, #69130b) 0 var(--ground, 9999px)
           no-repeat;
       }
-
-      /* 副標格：錦旗與遊戲 HUD 疊在同一格（grid 同一格），遊戲開始後錦旗淡出、HUD 出現 */
 
       .kv-sub {
         display: grid;
@@ -1833,7 +1633,6 @@
         visibility: hidden;
       }
 
-      /* 與錦旗同字級、同上距（kv-ribbon-g），內容在錦旗的位置上下置中 */
       .kv-hud-slot {
         position: relative;
         display: flex;
@@ -1842,7 +1641,6 @@
         align-self: stretch;
       }
 
-      /* HUD 浮在錦旗那格（不佔版面）：第一列的中線對齊錦旗中線，結算多一列時往下長，不會把下面的內容推走 */
       .kv-hud {
         position: absolute;
         left: 50%;
@@ -1857,9 +1655,9 @@
         background: #fff4dc;
         box-shadow: 0 4px 0 #7a0d10;
         color: #1d1414;
-        /* 錦旗那格 line-height 很小，這裡要重設 */
+
         line-height: 1.3;
-        /* 手機跟著螢幕寬縮放（350 寬也放得下），平板以上最大 1.5rem */
+
         font-size: clamp(0.8rem, 3.8vw, 1.5rem);
         font-weight: 900;
         white-space: nowrap;
@@ -1873,7 +1671,6 @@
         list-style: none;
       }
 
-      /* 接力：四個手畫貓頭輪廓；還沒達成是虛線，達成填滿 */
       .kv-hud-legs li {
         display: grid;
         place-items: center;
@@ -1896,7 +1693,6 @@
         stroke-linecap: round;
       }
 
-      /* 正在跑的這一棒：紅色虛線、輕輕晃 */
       .kv-hud-legs li.is-on svg {
         animation: kv-head-bob 0.9s ease-in-out infinite alternate;
       }
@@ -2000,8 +1796,6 @@
         font-size: 0.7em;
       }
 
-      /* COMBO：HUD 下方，每加一就彈一下 */
-
       .kv-combo {
         position: absolute;
         left: 50%;
@@ -2041,9 +1835,6 @@
         }
       }
 
-      /* 結算：併在 HUD 裡（手機桌機共用）——HUD 下方多一列「標題＋總分＋按鈕」，明細與排行榜按「排行」才展開 */
-
-      /* 結算時改 grid：第一列原本的三項，第二列結算橫跨整條；寬度取兩列較寬的那列，不會撐滿 */
       .kv-hud.is-result {
         display: grid;
         grid-template-columns: repeat(3, auto);
@@ -2051,7 +1842,6 @@
         border-radius: 1.1em;
       }
 
-      /* 兩行：上面標題＋總分＋最高分，下面按鈕 */
       .kv-hud-result {
         grid-column: 1 / -1;
         display: flex;
@@ -2093,7 +1883,6 @@
         gap: 0.5em;
       }
 
-      /* 結算列：你的歷史最高分（破紀錄時顯示「新紀錄！」） */
       .kv-hud-best {
         display: flex;
         flex-direction: column;
@@ -2113,7 +1902,7 @@
       .kv-hud-best.is-new {
         color: #c8191e;
       }
-      /* 示範模式「跳」按鈕上方的最高分 */
+
       .kv-best {
         display: flex;
         flex-direction: column;
@@ -2167,8 +1956,6 @@
         }
       }
 
-      /* 低階裝置：光束定格、不再循環 */
-
       .kv-lite .sunburst.is-on i {
         animation: none;
       }
@@ -2182,8 +1969,6 @@
         transform: scaleX(1.5);
       }
 
-      /* 英文小標（中文標題上方的輔助字） */
-
       .en {
         display: block;
         font-size: 0.875rem;
@@ -2192,8 +1977,6 @@
         letter-spacing: 0.14em;
         text-transform: uppercase;
       }
-
-      /* B2 步行示意圖：動線虛線緩慢流動 */
 
       .route-flow {
         stroke-dasharray: 2 9;
@@ -2212,11 +1995,9 @@
         }
       }
 
-      /* 燈籠 */
-
       .kv-lantern {
         position: absolute;
-        /* 手機標題幾乎滿版：燈籠縮小上提，整顆掛在標題上方（吊繩超出畫面） */
+
         top: -1.25rem;
         z-index: 12;
         width: clamp(2.4rem, 8.5vw, 3.6rem);
@@ -2228,8 +2009,9 @@
         width: 100%;
         overflow: visible;
         transform-origin: 50% 0;
-        /* 右下紙影，同福羊 */
+
         filter: drop-shadow(0.45rem 0.45rem 0 rgba(94, 8, 12, 0.5));
+        will-change: transform;
         animation: lantern-sway 2.2s ease-in-out var(--sway, 0s) infinite
           alternate;
       }
@@ -2267,8 +2049,6 @@
         }
       }
 
-      /* 的益 → 得億：像錢幣翻面，兩字同時開始翻；「的」只翻一面就變「得」，「益」先翻完一整圈，再翻到側面時換字轉正 */
-
       .theme-yi,
       .theme-de {
         position: relative;
@@ -2294,15 +2074,11 @@
           transform 1.2s cubic-bezier(0.2, 0.8, 0.3, 1) 0.85s;
       }
 
-      /* 吃到金幣時彈跳的字身（光暈留在原地） */
-
       .theme-yi-hop {
         position: relative;
         display: inline-block;
         transform-origin: 50% 90%;
       }
-
-      /* 字裡的金色水位：水面由 yiPaint() 用 clip-path 畫 */
 
       .theme-water {
         position: absolute;
@@ -2310,8 +2086,6 @@
         color: #ffc233;
         clip-path: inset(100% 0 0);
       }
-
-      /* 內層都貼齊頂端，避免行內基線多撐出高度 */
 
       .theme-yi,
       .theme-de,
@@ -2348,8 +2122,6 @@
           backwards;
       }
 
-      /* 只有「億」發光（光暈畫在外框外面），「得」維持米白 */
-
       .theme-yi.is-rich .theme-yi-b {
         filter: drop-shadow(0 0 0.1em rgba(255, 226, 130, 0.9));
       }
@@ -2365,9 +2137,6 @@
       .theme-de.is-rich .theme-yi-b {
         animation-delay: 0.25s;
       }
-
-      /* 點「億」重來：「億」反方向先翻完一圈，再翻到側面換成「益」；「得」只翻一面。
-         keyframes 要另外取名：沿用同名動畫，瀏覽器會當成已經播完而直接跳字 */
 
       .is-back .theme-yi-a {
         opacity: 0;
@@ -2495,8 +2264,6 @@
       }
 
       @media (prefers-reduced-motion: reduce) {
-        /* 布幕不滑動，直接淡出 */
-
         .loader {
           transition: opacity 0.4s ease;
         }
@@ -2522,8 +2289,6 @@
         .sunburst.is-on {
           transition: none;
         }
-
-        /* 不播動畫：固定顯示兩層扇形 */
 
         .sunburst.is-on i:nth-child(-n + 2) {
           opacity: 0.25;
@@ -2966,7 +2731,7 @@
           }
         }
       }
-      /* KV 左側紅色漸層遮罩（讓標題更清楚） */
+
       .kv-shade {
         background-image: linear-gradient(
           90deg,
@@ -2986,7 +2751,6 @@
         }
       }
 
-      /* 「跳」按鈕的立體陰影；按下時縮短 */
       .jump-shadow {
         box-shadow:
           0 8px 0 0 #7a0d10,
@@ -2997,7 +2761,7 @@
           0 2px 0 0 #7a0d10,
           0 6px 12px -4px rgba(40, 0, 10, 0.55);
       }
-      /* 回到頂端按鈕 */
+
       .to-top {
         position: fixed;
         right: max(1rem, env(safe-area-inset-right));
@@ -3049,13 +2813,13 @@
           height: 3.5rem;
         }
       }
-      /* 手機直式（寬 < 640）：KV 改成約 3:4（頁頂到地面≈寬 × 4/3：跑道高＝100vw − 110px），多出來的高度都給跑道，遊戲上方空間比較夠 */
+
       @media (max-width: 639.98px) and (orientation: portrait) {
         .kv-fit-runway {
           height: calc(100vw - 110px);
         }
       }
-      /* 手機／平板橫放（寬 < 1024、高 ≤ 600）：KV 塞進一個畫面，羊不會被擠到下面 */
+
       @media (max-width: 1023.98px) and (max-height: 600px) and (orientation: landscape) {
         .theme-title {
           font-size: min(21.5vw, 17svh);
@@ -3174,7 +2938,7 @@
             d="M351 -775L950 -775C950 -718.1 903.9 -672 847 -672L351 -672L351 -775ZM315 -624L977 -624C977 -562.7 927.3 -513 866 -513L315 -513L315 -624ZM433 -662L555 -684C561 -674.7 566.8 -663.7 572.5 -651C578.2 -638.3 582.3 -627.3 585 -618L457 -594C455.7 -603.3 452.7 -614.3 448 -627C443.3 -639.7 438.3 -651.3 433 -662ZM731 -691L876 -659C863.3 -637 851.3 -616.5 840 -597.5C828.7 -578.5 818.3 -562 809 -548L697 -579C703.7 -596.3 710.3 -615.2 717 -635.5C723.7 -655.8 728.3 -674.3 731 -691ZM521 -298L521 -269L771 -269L771 -298L521 -298ZM521 -399L521 -371L771 -371L771 -399L521 -399ZM384 -483L915 -483L915 -315C915 -243.2 856.8 -185 785 -185L384 -185L384 -483ZM341 -158L453 -110C443.7 -80.7 432.7 -48.8 420 -14.5C396.8 34.9 338.6 54.8 289.9 29.8L263 16C273 0.7 282.8 -16.8 292.5 -36.5C302.2 -56.2 311.3 -76.5 320 -97.5C328.7 -118.5 335.7 -138.7 341 -158ZM449 -148L580 -148L580 -45C580 -32.3 582.2 -24.5 586.5 -21.5C590.8 -18.5 600.3 -17 615 -17C618.3 -17 623.3 -17 630 -17C636.7 -17 644 -17 652 -17C660 -17 667.7 -17 675 -17C682.3 -17 688 -17 692 -17C700 -17 706.2 -18.5 710.5 -21.5C714.8 -24.5 718 -30.3 720 -39C722 -47.7 723.7 -61 725 -79C737.7 -70.3 755.3 -61.8 778 -53.5C800.7 -45.2 820.7 -39 838 -35C833.3 -1 826 25.3 816 44C806 62.7 792.2 75.7 774.5 83C756.8 90.3 734 94 706 94C701.3 94 695.3 94 688 94C680.7 94 672.7 94 664 94C655.3 94 646.5 94 637.5 94C628.5 94 620.3 94 613 94C605.7 94 599.7 94 595 94C555 94 524.5 89.7 503.5 81C482.5 72.3 468.2 57.8 460.5 37.5C452.8 17.2 449 -10 449 -44L449 -148ZM549 -160L637 -227C649.7 -216.3 663.7 -204.2 679 -190.5C694.3 -176.8 709.2 -163.5 723.5 -150.5C743.1 -131.4 741.8 -102 720.6 -84.7L667 -41C659 -51.7 648.2 -63.8 634.5 -77.5C620.8 -91.2 606.5 -105.3 591.5 -120C576.5 -134.7 562.3 -148 549 -160ZM784 -121L897 -165C907.7 -145.7 919.3 -124.3 932 -101C944.7 -77.7 956.7 -55.2 968 -33.5C982.9 -1.7 968.9 35.3 936.7 49.3L875 76C869 58.7 860.8 38.7 850.5 16C840.2 -6.7 829.2 -30 817.5 -54C805.8 -78 794.7 -100.3 784 -121ZM553 -837L689 -858C697 -844 704.5 -828.3 711.5 -811C718.5 -793.7 723.3 -778.3 726 -765L583 -742C581 -754 577.2 -769.2 571.5 -787.5C565.8 -805.8 559.7 -822.3 553 -837ZM228 -851L365 -808C344.3 -751.3 319.5 -694 290.5 -636C261.5 -578 230 -523 196 -471C172.6 -435.3 148.8 -402.7 124.5 -373.3C106 -352.1 82.3 -356 71.5 -382C62.5 -401.3 52.8 -420.8 42.5 -440.5C32.2 -460.2 23 -476 15 -488C43.7 -517.3 71.2 -551.5 97.5 -590.5C123.8 -629.5 148.3 -671.2 171 -715.5C193.7 -759.8 212.7 -805 228 -851ZM130 -564L268 -702L268 -701L268 -44C268 32.2 206.2 94 130 94L130 -564Z"
           />
         </symbol>
-        <!-- 「2027客服處尾牙」：昭源圓體 ExtraBold（800）加粗 8 轉外框，不另做圓角＋外框厚度；「0」「牙」保留空心（產生方式見 .script/glyph_make.js） -->
+
         <symbol id="ribbon-text-back" viewBox="6 -893 7685 1065">
           <path
             d="M575.5 -148.8L627.8 -86.8L626.4 -83.9L633 -65.6L636.1 -48.6L637.1 -31L636.1 -13.3L633 3.8L627.5 20.3L619 35.7L607.7 49.4L593.9 60.5L578.4 68.7L561.9 74.2L544.8 77.1L528 78L164.2 77.8L145.2 75.7L127 71.3L109.7 64L93.9 53.5L48.7 2L38.7 -13.2L31.6 -29.9L27.3 -47.5L25.2 -65.7L25.6 -88.5L28.9 -108.2L35.1 -127.2L53.5 -159.2L77.7 -188.3L281 -402.8L305.2 -435.4L318.1 -461.3L323.5 -484.3L323.9 -495.7L300.2 -498.8L260.6 -496L227.3 -486.6L185.6 -465.9L164.9 -459.1L150.5 -456.7L136 -456.4L121.4 -458.4L102.3 -464.7L85.1 -474.6L70.3 -487.8L26.9 -540.4L15.7 -561.4L8.7 -584.3L6.8 -603.8L8.6 -623.4L14 -642.4L19.9 -655.2L28.1 -667.8L38.1 -679L55.6 -692.9L97.5 -715.6L139.8 -732.7L183.9 -744.9L227.9 -752.6L272 -755.9L308.3 -755.4L332.6 -753.7L356 -750.8L378.4 -746.7L399.8 -741.3L420.3 -734.7L439.8 -726.6L458.2 -717.3L475.5 -706.5L491.6 -694.3L506.4 -680.7L551.7 -627.9L563.5 -612L573.7 -594.9L582.2 -576.8L589.1 -557.8L594.4 -537.9L598.1 -517.4L600.3 -496L600.7 -459.4L598 -430.6L592.7 -402.2L584.7 -374.3L574.1 -347.1L560.8 -320.3L544.4 -293.4L524.9 -266.4L502.4 -239.1L476.9 -211.4L442.6 -177L496 -177L512.7 -176.2L529.8 -173.2L546.2 -167.9L561.7 -159.8ZM962.4 -755L989.7 -751.9L1016.1 -746.6L1041.3 -739.1L1065.4 -729.3L1088.2 -717.3L1109.5 -703.1L1129.4 -686.7L1179.6 -630.2L1196.2 -609.8L1211.1 -587.6L1224.3 -563.7L1235.8 -538.2L1245.6 -511.2L1253.8 -482.6L1260.4 -452.5L1265.5 -420.9L1269.1 -387.8L1271.3 -353.2L1272 -317L1271.3 -281.1L1269.1 -246.7L1265.5 -213.7L1260.3 -182.2L1253.7 -152L1245.4 -123.3L1235.6 -96L1224.1 -70.2L1210.9 -45.9L1196 -23.1L1179.4 -2.1L1161.2 17L1141.4 33.9L1120.1 48.7L1097.3 61.2L1073.3 71.3L1048 79.2L1021.7 84.7L994.3 88L966 89L937.7 88L910.3 84.7L884 79.2L858.7 71.3L834.7 61.2L811.9 48.7L790.6 33.9L770.8 17L720.5 -40.1L704 -61.1L689.1 -83.9L675.9 -108.1L664.5 -133.9L654.6 -161.1L646.4 -189.7L639.7 -219.8L634.5 -251.2L630.9 -284.1L628.7 -318.3L628 -354L628.7 -390.2L630.9 -424.9L634.5 -458L639.7 -489.6L646.4 -519.8L654.6 -548.4L664.5 -575.5L676 -601.1L689.3 -625L704.3 -647.3L721 -667.8L739.3 -686.3L759.1 -702.8L780.4 -717.1L803.1 -729.1L827.1 -739L852.3 -746.5L878.5 -751.8L905.8 -755L934 -756ZM966 -502.9L954.1 -501.8L945 -498.6L937.2 -493.5L929.5 -485.3L921.9 -472.9L914.8 -454.7L908.6 -429.9L903.9 -398.6L901 -361.1L900 -317.9L901 -274.2L903.9 -236.3L908.7 -203.8L914.9 -178L919 -166.3L927.8 -164.4L939.8 -164.4L949.6 -166.6L957.5 -170.8L965.3 -177.8L973.5 -189.3L981.2 -205.7L988.2 -228.5L993.9 -257.6L997.8 -292.6L999.7 -333.2L999 -399.7L996.1 -437.2L991.4 -468.7L985.2 -493.3L982.7 -500.5L972.5 -502.6ZM1843.5 -148.8L1895.8 -86.8L1894.3 -83.9L1901 -65.6L1904.1 -48.6L1905.1 -31L1904.1 -13.3L1901 3.8L1895.5 20.3L1887 35.7L1875.7 49.4L1861.9 60.5L1846.4 68.7L1829.9 74.2L1812.8 77.1L1796 78L1432.2 77.8L1413.2 75.7L1395 71.3L1377.7 64L1361.9 53.5L1316.7 2L1306.7 -13.2L1299.6 -29.9L1295.3 -47.5L1293.2 -65.7L1293.6 -88.5L1296.9 -108.2L1303.1 -127.2L1321.5 -159.2L1345.7 -188.3L1549 -402.8L1573.2 -435.4L1586 -461.3L1591.5 -484.3L1591.9 -495.7L1568.2 -498.8L1528.7 -496L1495.3 -486.6L1453.6 -465.9L1432.9 -459.1L1418.5 -456.7L1404 -456.4L1389.4 -458.4L1370.3 -464.7L1353.1 -474.6L1338.3 -487.8L1294.9 -540.4L1283.7 -561.4L1276.7 -584.3L1274.8 -603.8L1276.6 -623.4L1282 -642.4L1287.9 -655.2L1296.1 -667.8L1306.1 -679L1323.6 -692.9L1365.5 -715.6L1407.8 -732.7L1451.9 -744.9L1495.9 -752.6L1540 -755.9L1576.3 -755.4L1600.6 -753.7L1624 -750.8L1646.4 -746.7L1667.8 -741.3L1688.3 -734.7L1707.8 -726.6L1726.2 -717.3L1743.5 -706.5L1759.6 -694.3L1774.4 -680.7L1819.7 -627.9L1831.5 -612L1841.7 -594.9L1850.2 -576.8L1857.1 -557.8L1862.4 -537.9L1866.1 -517.4L1868.3 -496L1868.7 -459.4L1866 -430.6L1860.7 -402.2L1852.7 -374.3L1842.1 -347.1L1828.8 -320.3L1812.4 -293.4L1792.9 -266.4L1770.4 -239.1L1744.9 -211.4L1710.6 -177L1764 -177L1780.7 -176.2L1797.8 -173.2L1814.2 -167.9L1829.7 -159.8ZM1958.7 -517.4L1915.3 -569L1906.7 -584.5L1901 -601L1897.9 -618.2L1896.9 -636L1897.9 -653.8L1901 -671L1906.7 -687.5L1915.3 -703L1926.7 -716.6L1940.6 -727.6L1956.2 -735.8L1972.8 -741.2L1990.1 -744.1L2007 -745L2397.1 -744.8L2414.9 -742.7L2432.1 -738.4L2448.5 -731.7L2463.7 -722.6L2477.7 -710.8L2516 -665.8L2526.4 -650.1L2533.6 -632.8L2537.7 -614.7L2538.9 -589L2536.1 -561.8L2529.3 -536.2L2502.9 -478.7L2232.3 25.7L2217.5 44.9L2205.9 56L2193 65.6L2172.1 76.2L2149.8 83L2126.3 86.4L2097.9 86.6L2074.6 83.2L2063.3 79.9L2052.4 75.5L2042.1 69.9L2032.4 63L2023.6 55L1983.9 8L1977.3 -1.9L1972 -12.6L1968 -23.8L1965.4 -35.5L1964.3 -47.3L1964.6 -59.2L1966.2 -70.9L1968.9 -82.3L1977.4 -104.6L2186.2 -489L2039 -489L2022.1 -489.9L2004.8 -492.8L1988.2 -498.2L1972.6 -506.4ZM2690.6 -333.8L2637.6 -393.1L2628.7 -406.6L2622 -421.6L2618.3 -438.3L2617.9 -447L2618.5 -455.8L2622.8 -472.7L2631.3 -488.6L2583 -544.2L2574.5 -558.4L2568.5 -573.7L2565.1 -589.7L2564 -605.4L2564.3 -708.1L2566.7 -725.9L2571.7 -743.2L2579.6 -759.5L2590.1 -774.2L2602.8 -787L2617.5 -797.4L2633.8 -805.3L2651.1 -810.3L2668.9 -812.7L2923.2 -813L2925 -823L2930.9 -839.3L2940.3 -854.5L2952.6 -867.3L2967 -877.1L2982.7 -884.2L3006.8 -890.6L3023.3 -892.5L3040 -892.1L3056.4 -889.5L3072.3 -884.6L3087.6 -877.8L3101.8 -868.9L3114.6 -858.1L3153.4 -813L3406.1 -812.7L3423.9 -810.3L3441.2 -805.2L3457.4 -797.3L3472.1 -786.7L3516.6 -735.8L3526.9 -721.1L3534.5 -704.9L3539.4 -687.7L3541.7 -670L3541.8 -563.4L3539.5 -546.5L3534.9 -530.1L3527.5 -514.6L3517.6 -500.5L3505.6 -488.4L3491.7 -478.6L3476.4 -471.2L3460.2 -466.5L3443.5 -464.3L3409 -464.2L3395.1 -466.1L3381.5 -470.3L3373.5 -473.9L3365.6 -444.8L3354.6 -420.9L3339.5 -399.5L3311 -368.2L3402.1 -352L3463.7 -343.2L3480 -338.2L3495.6 -330L3502.9 -324.4L3547.3 -272.3L3552.1 -264.1L3555.7 -255.1L3558 -245.8L3559 -236.4L3558.8 -227.1L3555.4 -209.6L3549 -193.7L3529.3 -162.7L3512.2 -143.5L3492.1 -127.5L3469.4 -115L3444.9 -106.3L3427.9 -103L3406 -101.7L3405.7 51.1L3403.3 68.9L3398.3 86.2L3390.4 102.5L3379.9 117.2L3367.2 129.9L3352.5 140.4L3336.2 148.3L3318.9 153.3L3301.1 155.7L2841.9 155.7L2824.1 153.3L2806.8 148.3L2790.5 140.4L2775.8 129.9L2725.5 72L2716.3 56.5L2709.9 39.6L2706.2 22.1L2705 4.6L2705 -85.2L2686.1 -86L2669.6 -89.3L2653.7 -94.7L2638.8 -102.1L2625.1 -111.3L2612.7 -122.2L2569.8 -172.6L2553.4 -199.4L2547.1 -214.9L2543.4 -231.7L2542.9 -240.5L2543.5 -249.5L2545.1 -258.6L2547.9 -267.3L2551.7 -275.4L2561.4 -289.5L2573.6 -301L2587.5 -309.6L2602.5 -315.6ZM3906.6 -858L3924.1 -856.8L3941.6 -853.1L3958.5 -846.7L3974 -837.5L3987.8 -825.8L4004.1 -807L4012.6 -818.7L4025.3 -831.4L4039.9 -841.8L4056.1 -849.5L4073.3 -854.4L4091 -856.7L4434 -856.7L4451.7 -854.4L4468.9 -849.5L4485.1 -841.9L4499.8 -831.6L4550.3 -774L4559.6 -758.5L4566.1 -741.6L4569.8 -724.1L4571 -706.6L4570.5 -566.5L4567.6 -540.5L4561.7 -516.3L4555.8 -501L4546.9 -485.5L4535.3 -471.7L4528.3 -465.3L4562.9 -423.6L4571.9 -408.1L4578.3 -391.4L4581.9 -373.9L4583 -356.6L4583 -304.1L4565.5 -237.9L4547.1 -181.3L4526.5 -129.6L4505.8 -86.4L4530.7 -69.7L4542.6 -59.5L4585.1 -9.8L4593.7 3.6L4599.9 18.4L4603.6 34.8L4603.7 52.2L4600.3 69.1L4593.8 84.7L4585 98.9L4569.4 117.1L4556.8 127.8L4542.7 136.6L4527.4 143.2L4511.2 147.4L4494.2 149.1L4477 148.1L4460.3 144.2L4444.5 137.6L4430.1 128.8L4390.3 98.1L4374.1 84.2L4334 117.9L4309.5 135.7L4294.1 143.2L4277.5 147.8L4260.2 149.1L4243.3 147.3L4228.1 143.1L4213.7 136.9L4204.6 131.5L4195.3 142.3L4182.7 152.9L4168.5 161.1L4153.1 166.8L4137.2 170L4112.9 170.8L4096.8 168.7L4081.1 164.3L4066.2 157.2L4052.8 147.6L4021.5 112.2L4010.8 124.1L3997.3 135.2L3968.2 152.6L3944.6 161.8L3882.8 168.7L3860.9 168.9L3844.3 166.5L3828.2 161.4L3813.2 153.7L3799.7 143.7L3775.3 116.6L3764.9 128.6L3751.2 139.1L3735.7 146.3L3719.5 150.3L3702.8 151.1L3686.6 148.8L3671.1 143.9L3656.1 136.8L3642.6 127.7L3630.7 117.2L3588.5 67L3580.2 53.4L3574.1 38.8L3568.9 16.6L3568.2 -6L3571.7 -28.4L3590.9 -99.7L3602.4 -165.9L3613.4 -292.1L3617 -437.6L3617.3 -753L3619.6 -770.7L3624.5 -787.9L3632.1 -804.1L3642.3 -818.8L3654.9 -831.6L3669.6 -842.3L3685.8 -850.2L3703.1 -855.3L3720.9 -857.7ZM5096 -892L5112.7 -891L5129.1 -887.6L5144.8 -881.8L5159.4 -873.4L5172.4 -862.7L5190.4 -842L5440.6 -841.8L5460.4 -838.5L5473.2 -833.7L5485.2 -826.8L5495.8 -817.8L5536.8 -769.2L5543.7 -757.3L5548.5 -744.4L5551.8 -724.6L5551.1 -704.9L5548.6 -692.6L5595.3 -638.4L5602.5 -625.8L5607.4 -612.1L5610.8 -591.1L5606.9 -535.2L5583.4 -457.8L5572.5 -440.1L5565.6 -432.4L5574.8 -421.6L5579.9 -413.2L5588 -386.8L5588.2 -359.7L5583.4 -339.3L5575.6 -323.6L5565.4 -311.4L5552.1 -299.1L5537.2 -288.8L5521.1 -280.8L5503.9 -275.3L5479.5 -271L5488.7 -255.5L5495.8 -236.1L5512.1 -235.2L5529.1 -230.7L5544.9 -223.3L5558.9 -212.6L5602.7 -160.7L5608.8 -149.3L5613 -137.3L5615.4 -118.7L5613.3 -95.2L5607.5 -64.4L5602 -46.1L5598.5 -37.5L5629.9 0.1L5638 14.3L5642.8 29.7L5644.4 45.2L5643.5 60.4L5639.1 80.8L5633.8 94.3L5626.7 106.9L5617.9 118.3L5601.8 132.9L5589.4 140.9L5576 146.9L5561.8 150.9L5540.6 153L5288.7 152.5L5225.6 148.7L5167 140.9L5124.7 131.3L5097.7 122.6L5071.8 112.1L5037.8 95L5004.6 117.5L4969 137.8L4937.4 153.1L4923.1 157.5L4908.2 159.6L4893.2 159.2L4878.4 156.5L4858.2 148.7L4840.2 137.2L4817.8 113.7L4805.2 127L4790.8 137L4774.5 143.8L4757.6 147L4740.6 147L4724 143.8L4708.4 137.8L4694 129.4L4681 119.3L4632.4 63.2L4623.6 49.4L4617 34.4L4612.7 18.7L4610.4 -4.4L4612.3 -27.4L4618.2 -49.8L4639.4 -105.8L4653.1 -154.8L4666.4 -231.1L4675.3 -348.5L4677 -427.9L4677.3 -608L4679.6 -625.7L4684.5 -642.9L4692.1 -659.1L4702.4 -673.8L4714.9 -686.7L4729.6 -697.3L4745.8 -705.2L4763.1 -710.3L4780.9 -712.7L4990 -713L4990.2 -794.4L4992.4 -811L4997 -827.1L5004.2 -842.3L5014 -856.1L5025.9 -868L5039.7 -877.8L5054.9 -885L5071 -889.6L5087.6 -891.8ZM6468.6 -852L6486.1 -850.8L6503.6 -847.1L6520.5 -840.7L6536 -831.5L6549.8 -819.8L6593.5 -768L6602.7 -752.5L6609.1 -735.6L6612.8 -718.1L6614 -700.6L6613.7 -559.9L6611.3 -542.1L6606.2 -524.8L6598.3 -508.6L6587.7 -493.9L6574.8 -481.4L6560.1 -471.1L6543.9 -463.5L6526.8 -458.6L6509 -456.3L6482.2 -456L6483.4 -442.7L6483.1 -438.9L6494.4 -434L6507.3 -425.8L6518.3 -415.9L6559.7 -366.3L6566.9 -353.5L6574.1 -332.8L6577.3 -313.1L6577.3 -298.5L6574.9 -283.8L6572.8 -277.1L6581.8 -269.1L6623.3 -219.9L6630.8 -207.4L6638.5 -187.2L6641.4 -171.8L6642 -157.5L6640.5 -143.1L6636.6 -129.1L6630.3 -115.8L6623.6 -105.7L6644.4 -80.3L6652.3 -66.7L6657.9 -51.9L6660.9 -36.3L6661.2 -20.6L6659.3 -5.5L6646.9 42.2L6634.4 73.8L6626.4 88.5L6616.1 102.6L6603.9 115L6590 125.3L6574.6 133.5L6550.4 141.4L6514.9 147.2L6474.2 149L6286.5 148.4L6248.9 145L6215.6 138.3L6195.3 131.7L6176.1 122.5L6158.6 110.4L6111.5 57.6L6099.1 40.3L6089.8 21.4L6082.8 -0.4L5987.7 13.4L5973.2 13.3L5958.7 11.1L5944.6 6.7L5931.4 0.1L5919.3 -8.6L5906.8 -21.4L5887.9 41.3L5869.8 88.7L5860.9 103.9L5849.4 117.5L5835.3 128.7L5819.3 136.8L5802.6 141.5L5785.9 143.3L5769.2 142.4L5752.8 138.9L5737.2 133.2L5721.2 124.6L5707.4 114.3L5658 57.5L5649.1 42.7L5642.8 26.9L5639 11.1L5637.5 -4.9L5638.1 -21L5642.8 -44.7L5666.1 -111.4L5681.3 -170.1L5694 -246.8L5701.4 -324.3L5705.5 -451.9L5706.3 -747.1L5708.7 -764.9L5713.7 -782.2L5721.6 -798.5L5732.1 -813.1L5744.9 -826L5759.5 -836.4L5775.8 -844.3L5793.1 -849.3L5810.9 -851.7ZM6881.4 -194.7L6961.3 -242.7L6985.2 -259L6891.1 -259.3L6873.5 -261.6L6856.4 -266.8L6840.3 -275.4L6832.9 -281.1L6788.4 -332.5L6779.3 -347.9L6773.4 -364.8L6770.9 -382L6771.2 -399.3L6773.8 -416.2L6819.5 -630L6809.1 -638.8L6766.1 -689.4L6757.5 -703.7L6751.5 -719.3L6748.1 -735.5L6747 -752L6748.1 -768.5L6751.5 -784.7L6757.5 -800.3L6766.1 -814.6L6777.1 -827.2L6789.7 -837.6L6803.8 -845.8L6819 -851.6L6834.8 -855L6850.4 -856L7516.2 -855.8L7532.4 -853.6L7548.3 -849.1L7563.2 -842L7576.7 -832.4L7625.5 -776.1L7633.9 -761.9L7639.7 -746.4L7643 -730.4L7643.8 -705.8L7641.6 -689.5L7637.1 -673.8L7630 -658.8L7620.4 -645.3L7608.7 -633.6L7595.2 -624L7580.2 -616.9L7564.5 -612.4L7548.2 -610.2L7494 -610L7494 -505L7562.2 -504.8L7578.5 -502.6L7594.2 -498.1L7609.2 -491L7622.7 -481.4L7671.5 -425.1L7679.9 -410.9L7685.7 -395.4L7689 -379.4L7690 -363L7689 -346.8L7685.6 -331L7679.8 -315.8L7671.6 -301.7L7661.2 -289.1L7648.6 -278.1L7634.3 -269.5L7618.7 -263.5L7602.5 -260.1L7586.6 -259L7494 -259L7493.4 -4.2L7490.3 27.2L7484 55.7L7477.8 73.3L7469 90.2L7457.7 105.7L7444.2 119.3L7428.9 131L7387.6 151.9L7346.4 163.7L7313.3 167.7L7238.3 171L7220.7 169.2L7203.5 164.8L7187.2 157.8L7172.2 148.3L7159.1 137L7115.8 86.3L7106.3 72.3L7098.8 57.2L7093.1 41.1L7090.6 31.5L7088.9 12.7L7089.8 -4.9L7091.2 -12.6L7009.3 38.7L6908.7 91.3L6891.7 97.5L6874 101L6855.9 101.7L6837.9 99.7L6820.6 95.3L6804.3 88.8L6789 80.4L6775 69.9L6762.4 57.7L6720.2 7.3L6710.5 -6.9L6702.9 -22.4L6698 -39.2L6696.8 -48.1L6696.6 -57.2L6697.5 -66.3L6699.4 -75.3L6702.3 -83.8L6706.2 -91.9L6716.3 -106.4L6728.7 -118.4L6742.7 -128L6757.8 -135.6L6845.5 -175.8ZM7241 -133.7L7185.5 -83.9L7241 -83.3ZM7080.8 -610L7058.5 -505L7241 -505L7241 -610Z"
@@ -3445,9 +3209,10 @@
     </div>
     <script>
       document.documentElement.classList.add("is-loading");
+
       setTimeout(function () {
         document.documentElement.classList.remove("is-loading");
-      }, 6000);
+      }, 6e3);
     </script>
 
     <div
@@ -3625,7 +3390,6 @@
                 ></span>
               </p>
 
-              <!-- 副標：遊戲開始後錦旗淡出，同一格換成遊戲 HUD -->
               <div class="kv-sub">
                 <h1
                   class="kv-ribbon kv-ribbon-g inline-block"
@@ -3655,7 +3419,6 @@
                   </svg>
                 </h1>
                 <div v-if="kvGame" class="kv-hud-slot kv-ribbon-g">
-                  <!-- 遊戲 HUD：第幾棒、剩幾支湯匙、這棒的金幣 -->
                   <div
                     class="kv-hud"
                     :class="{
@@ -3675,7 +3438,6 @@
                           'is-on': i === kvLeg && kvGame !== 'clear',
                         }"
                       >
-                        <!-- 貓頭輪廓：還沒達成是虛線，跑完那一棒填滿 -->
                         <svg viewBox="0 0 40 36" aria-hidden="true">
                           <path
                             d="M6 3L14 10.5Q20 8.5 26 10.5L34 3L35.5 18Q36.5 33 20 33Q3.5 33 4.5 18Z"
@@ -3707,7 +3469,7 @@
                     <p v-if="!kvResultOn" class="kv-hud-score">
                       {{ kvScore.toLocaleString() }}<small>分</small>
                     </p>
-                    <!-- 結算（湯匙掉光／通關）：同一條 HUD 多一列 -->
+
                     <div v-if="kvResultOn" class="kv-hud-result">
                       <p class="kv-hud-result-title">
                         {{ kvGame === 'clear' ? '通關！' : '湯匙掉光了' }}
@@ -3743,7 +3505,7 @@
                         </button>
                       </div>
                     </div>
-                    <!-- COMBO：連 3 枚以上才出現；每次加一就彈一下 -->
+
                     <p
                       v-if="kvGame === 'play' && kvCombo >= 3"
                       :key="kvCombo"
@@ -3788,7 +3550,7 @@
                 class="absolute bottom-5 right-0 z-10 flex flex-col items-center gap-2 sm:bottom-6 lg:right-[2%]"
               >
                 <span class="sr-only" role="status">{{ kvStatus }}</span>
-                <!-- 示範模式：顯示你的最高分 -->
+
                 <p v-if="!kvGame && kvBest" class="kv-best">
                   <small>你的最高分</small>{{ kvBest.toLocaleString() }}
                 </p>
@@ -3895,7 +3657,6 @@
         </div>
       </section>
 
-      <!-- 交通資訊：先看店名地址與地圖，再看各種到達方式 -->
       <section
         id="venue"
         class="scroll-mt-4 px-4 py-12 sm:px-6 sm:py-16 lg:py-20"
@@ -4028,7 +3789,6 @@
           </ul>
         </div>
 
-        <!-- B2 花園綠廊示意圖（依島語官方動線圖重繪，非實際比例） -->
         <figure
           class="mx-auto mt-10 max-w-6xl border border-rule bg-white/80 p-4 sm:p-6 lg:mt-14"
           aria-labelledby="route-title"
@@ -4063,7 +3823,7 @@
                   <path d="M0 0 10 5 0 10z" fill="#d6221f" />
                 </marker>
               </defs>
-              <!-- 方位 -->
+
               <g fill="#8a7b70">
                 <path d="M340 74l7 16h-14z" />
                 <text
@@ -4076,7 +3836,7 @@
                   北
                 </text>
               </g>
-              <!-- B2 花園綠廊 -->
+
               <path
                 d="M8 340H300V110H234V204A70 70 0 0 1 164 274H8z"
                 fill="#f7eed8"
@@ -4094,7 +3854,7 @@
               >
                 B2 花園綠廊
               </text>
-              <!-- 莫內花園（Garden City 商場棟，大巨蛋西側，不要進） -->
+
               <g>
                 <rect
                   x="8"
@@ -4154,7 +3914,7 @@
                   不要進入
                 </text>
               </g>
-              <!-- 大巨蛋 -->
+
               <rect
                 x="92"
                 y="76"
@@ -4181,7 +3941,7 @@
               >
                 臺北大巨蛋
               </text>
-              <!-- 大巨蛋球場 B2 5 號 GATE -->
+
               <g>
                 <rect
                   x="202"
@@ -4222,7 +3982,7 @@
                   GATE
                 </text>
               </g>
-              <!-- 廁所 -->
+
               <rect
                 x="238"
                 y="214"
@@ -4241,7 +4001,7 @@
               >
                 WC
               </text>
-              <!-- 島語（大約位置） -->
+
               <g>
                 <rect
                   x="300"
@@ -4274,7 +4034,7 @@
                   大約位置
                 </text>
               </g>
-              <!-- 電梯 103／104 -->
+
               <g>
                 <rect
                   x="298"
@@ -4307,7 +4067,7 @@
                   103／104
                 </text>
               </g>
-              <!-- 電扶梯（逸仙路口） -->
+
               <g>
                 <rect
                   x="298"
@@ -4340,7 +4100,7 @@
                   逸仙路口
                 </text>
               </g>
-              <!-- 忠孝東路四段 -->
+
               <rect
                 x="8"
                 y="354"
@@ -4360,7 +4120,7 @@
               >
                 忠孝東路四段
               </text>
-              <!-- 捷運國父紀念館站 5 號出口（跟球場 5 號 GATE 不同） -->
+
               <g>
                 <rect
                   x="10"
@@ -4391,7 +4151,7 @@
                   國父紀念館站
                 </text>
               </g>
-              <!-- 動線：捷運（紅） -->
+
               <path
                 class="route-flow"
                 d="M92 306H276V178H280"
@@ -4423,7 +4183,6 @@
                 </marker>
               </defs>
 
-              <!-- 方位 -->
               <g fill="#8a7b70">
                 <path d="M30 16l7 16h-14z" />
                 <text
@@ -4437,7 +4196,6 @@
                 </text>
               </g>
 
-              <!-- 逸仙路（東側） -->
               <rect
                 x="582"
                 y="30"
@@ -4459,7 +4217,6 @@
                 逸仙路
               </text>
 
-              <!-- B2 花園綠廊：沿大巨蛋南側、東側 -->
               <path
                 d="M92 380H530V344H486V170H422V230A82 82 0 0 1 340 312H215L150 280H92z"
                 fill="#f7eed8"
@@ -4478,7 +4235,6 @@
                 B2 花園綠廊
               </text>
 
-              <!-- 莫內花園（Garden City 商場棟，大巨蛋西側，不要進） -->
               <g>
                 <rect
                   x="22"
@@ -4538,7 +4294,7 @@
                   不要進入
                 </text>
               </g>
-              <!-- 大巨蛋 -->
+
               <rect
                 x="150"
                 y="60"
@@ -4566,7 +4322,6 @@
                 臺北大巨蛋
               </text>
 
-              <!-- 大巨蛋球場 B2 5 號 GATE -->
               <g>
                 <rect
                   x="388"
@@ -4608,7 +4363,6 @@
                 </text>
               </g>
 
-              <!-- 島語（球場 5 號 GATE 對面，大約位置） -->
               <g>
                 <rect
                   x="486"
@@ -4642,7 +4396,6 @@
                 </text>
               </g>
 
-              <!-- 電梯 103／104（停車場） -->
               <g>
                 <rect
                   x="488"
@@ -4676,7 +4429,6 @@
                 </text>
               </g>
 
-              <!-- 電扶梯（逸仙路口下車） -->
               <g>
                 <rect
                   x="488"
@@ -4710,7 +4462,6 @@
                 </text>
               </g>
 
-              <!-- 忠孝東路四段 -->
               <rect
                 x="20"
                 y="398"
@@ -4731,7 +4482,6 @@
                 忠孝東路四段
               </text>
 
-              <!-- 廁所（B2 花園綠廊；島語內無廁所） -->
               <g>
                 <rect
                   x="424"
@@ -4753,7 +4503,6 @@
                 </text>
               </g>
 
-              <!-- 捷運國父紀念館站 5 號出口（跟球場 5 號 GATE 不同） -->
               <g>
                 <rect
                   x="8"
@@ -4784,7 +4533,6 @@
                 國父紀念館站
               </text>
 
-              <!-- 動線：捷運（紅） -->
               <path
                 class="route-flow"
                 d="M88 330H454V206H466"
@@ -4869,8 +4617,6 @@
     <script>
       (function (global) {
         "use strict";
-
-        // 羊與花：Gemini 設計、轉成 SVG 的貼圖（產生方式見 .script/sheet_to_svg.py、gem_apply.js）
         const ART = {
           lamb: null,
           flowers: [
@@ -5041,11 +4787,9 @@
             },
           ],
         };
-
         const TAU = Math.PI * 2;
         const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
         const rand = (a, b) => a + Math.random() * (b - a);
-
         function createKvRunner(mountEl, opts) {
           const THREE = global.THREE;
           if (!THREE || !mountEl) return null;
@@ -5053,11 +4797,10 @@
           const runwayEl = opts.runway || null;
           const reduced = !!opts.reducedMotion;
           const enterDelay = opts.enterDelay || 0;
-
           let renderer;
           try {
             renderer = new THREE.WebGLRenderer({
-              antialias: true,
+              antialias: (global.devicePixelRatio || 1) < 2,
               alpha: true,
               powerPreference: "high-performance",
             });
@@ -5065,30 +4808,45 @@
             return null;
           }
           const TIERS = [
-            { dpr: 2, points: 46, blooms: 3, minGap: 10 },
-            { dpr: 1.5, points: 28, blooms: 3, minGap: 10 },
-            { dpr: 1, points: 16, blooms: 2, minGap: 29 },
+            {
+              dpr: 2,
+              points: 46,
+              blooms: 3,
+              minGap: 10,
+            },
+            {
+              dpr: 1.5,
+              points: 28,
+              blooms: 3,
+              minGap: 10,
+            },
+            {
+              dpr: 1,
+              points: 16,
+              blooms: 2,
+              minGap: 10,
+            },
           ];
           const mem = (global.navigator && navigator.deviceMemory) || 8;
-          let tier = mem <= 2 ? 2 : mem <= 4 ? 1 : 0;
+          const coarse = !!(
+            global.matchMedia && matchMedia("(pointer: coarse)").matches
+          );
+          let tier = mem <= 2 ? 2 : mem <= 4 || coarse ? 1 : 0;
           const applyDpr = () =>
             renderer.setPixelRatio(
               Math.min(global.devicePixelRatio || 1, TIERS[tier].dpr),
             );
           applyDpr();
-          renderer.setClearColor(0x000000, 0);
+          renderer.setClearColor(0, 0);
           renderer.toneMapping = THREE.NoToneMapping;
-
           const canvas = renderer.domElement;
           canvas.style.cssText =
             "display:block;width:100%;opacity:0;transition:opacity .5s ease-out";
           mountEl.appendChild(canvas);
-
           const scene = new THREE.Scene();
-          const camera = new THREE.PerspectiveCamera(30, 1, 1, 10000);
+          const camera = new THREE.PerspectiveCamera(30, 1, 1, 1e4);
           const world = new THREE.Group();
           scene.add(world);
-
           function cmdsToShape(cmds) {
             const shape = new THREE.Shape();
             cmds.forEach((c) => {
@@ -5100,7 +4858,6 @@
             shape.closePath();
             return shape;
           }
-
           function createPaperBumpTexture() {
             const c = document.createElement("canvas");
             c.width = c.height = 256;
@@ -5129,7 +4886,6 @@
             tex.repeat.set(3, 3);
             return tex;
           }
-
           function createGlowTexture() {
             const c = document.createElement("canvas");
             c.width = c.height = 64;
@@ -5142,14 +4898,18 @@
             ctx.fillRect(0, 0, 64, 64);
             return new THREE.CanvasTexture(c);
           }
-
           const paperBump = createPaperBumpTexture();
           const glowTex = createGlowTexture();
           const disposables = [paperBump, glowTex];
-
           const DS = THREE.DoubleSide;
           const mat = (o) => {
-            const opt = Object.assign({ roughness: 0.92, metalness: 0 }, o);
+            const opt = Object.assign(
+              {
+                roughness: 0.92,
+                metalness: 0,
+              },
+              o,
+            );
             opt.roughness = Math.max(opt.roughness, 0.72);
             opt.metalness = Math.min(opt.metalness, 0.12);
             const m = new THREE.MeshStandardMaterial(opt);
@@ -5158,26 +4918,33 @@
           };
           const M = {
             ground: mat({
-              color: 0x5a1009,
+              color: 5902345,
               bumpMap: paperBump,
               bumpScale: 0.04,
             }),
             hillMid: mat({
-              color: 0x8c1a12,
+              color: 9181714,
               bumpMap: paperBump,
               bumpScale: 0.035,
             }),
             hillFar: mat({
-              color: 0xae2418,
+              color: 11412504,
               bumpMap: paperBump,
               bumpScale: 0.03,
             }),
-            trunk: mat({ color: 0x5c140a, roughness: 0.9 }),
-            green: mat({ color: 0x2f8a5a }),
-            wick: mat({ color: 0x3a120c }),
+            trunk: mat({
+              color: 6034442,
+              roughness: 0.9,
+            }),
+            green: mat({
+              color: 3115610,
+            }),
+            wick: mat({
+              color: 3805708,
+            }),
             paperShadow: (() => {
               const m = new THREE.MeshBasicMaterial({
-                color: 0x2a0503,
+                color: 2753795,
                 transparent: true,
                 opacity: 0.28,
                 depthWrite: false,
@@ -5186,86 +4953,86 @@
               return m;
             })(),
             coral: mat({
-              color: 0xd96955,
-              emissive: 0x3b0f08,
+              color: 14248277,
+              emissive: 3870472,
               emissiveIntensity: 0.2,
             }),
             cream: mat({
-              color: 0xfffdea,
-              emissive: 0x3b311d,
+              color: 16776682,
+              emissive: 3879197,
               emissiveIntensity: 0.14,
               bumpMap: paperBump,
               bumpScale: 0.025,
               side: DS,
             }),
             cloud: mat({
-              color: 0xf6e3c8,
-              emissive: 0x3b2a14,
+              color: 16180168,
+              emissive: 3877396,
               emissiveIntensity: 0.12,
               bumpMap: paperBump,
               bumpScale: 0.03,
             }),
             horn: mat({
-              color: 0x967c38,
+              color: 9862200,
               roughness: 0.56,
               metalness: 0.32,
               side: DS,
             }),
             ridge: mat({
-              color: 0xba890b,
-              emissive: 0x3d2800,
+              color: 12224779,
+              emissive: 4007936,
               emissiveIntensity: 0.25,
               roughness: 0.42,
               metalness: 0.48,
               side: DS,
             }),
             gold: mat({
-              color: 0xd6b273,
-              emissive: 0x473310,
+              color: 14070387,
+              emissive: 4666128,
               emissiveIntensity: 0.28,
               roughness: 0.44,
               metalness: 0.42,
               side: DS,
             }),
             goldBright: mat({
-              color: 0xe8a82a,
-              emissive: 0x5a3000,
+              color: 15247402,
+              emissive: 5910528,
               emissiveIntensity: 0.32,
               roughness: 0.32,
               metalness: 0.5,
             }),
-            eye: mat({ color: 0x362c14, roughness: 0.72, side: DS }),
+            eye: mat({
+              color: 3550228,
+              roughness: 0.72,
+              side: DS,
+            }),
             red: mat({
-              color: 0xd9482e,
-              emissive: 0x7a1a08,
+              color: 14239790,
+              emissive: 8002056,
               emissiveIntensity: 0.12,
               roughness: 0.55,
             }),
           };
-
-          scene.add(new THREE.AmbientLight(0xfff0dc, 0.62));
-          const keyLight = new THREE.DirectionalLight(0xfff5dc, 0.7);
+          scene.add(new THREE.AmbientLight(16773340, 0.62));
+          const keyLight = new THREE.DirectionalLight(16774620, 0.7);
           keyLight.position.set(0.45, 0.75, 1);
           scene.add(keyLight);
-          const rimLight = new THREE.DirectionalLight(0xffc76e, 0.25);
+          const rimLight = new THREE.DirectionalLight(16762734, 0.25);
           rimLight.position.set(-0.8, 0.4, -0.5);
           scene.add(rimLight);
-
           const glowSprite = (color, opacity) => {
             const m = new THREE.SpriteMaterial({
               map: glowTex,
-              color,
+              color: color,
               transparent: true,
-              opacity,
+              opacity: opacity,
               blending: THREE.AdditiveBlending,
               depthWrite: false,
             });
             disposables.push(m);
             return new THREE.Sprite(m);
           };
-
           const geo = (g) => (disposables.push(g), g);
-          // SVG → 畫布貼圖（data URL 不會汙染畫布，file:// 也能用）
           const artTex = (a, px) => {
             const c = document.createElement("canvas");
             const k = px / Math.max(a.w, a.h);
@@ -5287,9 +5054,12 @@
           };
           const artMat = (o) => {
             const m = new THREE.MeshBasicMaterial(
-              // alphaTest：透明處不寫深度，後畫的光暈、金幣才不會被切出方形
               Object.assign(
-                { transparent: true, side: DS, alphaTest: 0.05 },
+                {
+                  transparent: true,
+                  side: DS,
+                  alphaTest: 0.05,
+                },
                 o,
               ),
             );
@@ -5298,8 +5068,11 @@
           };
           const flowerGeo = geo(new THREE.PlaneGeometry(1, 1));
           const flowerArt = ART.flowers.map((a) => ({
-            a,
-            m: artMat({ map: artTex(a, 256), depthWrite: false }),
+            a: a,
+            m: artMat({
+              map: artTex(a, 256),
+              depthWrite: false,
+            }),
           }));
           function createFlower(i, scale) {
             const g = new THREE.Group();
@@ -5311,28 +5084,20 @@
             g.scale.setScalar(scale);
             return g;
           }
-          // 0 紅梅、1 金菊、2 粉櫻
           const createCamellia = (scale) => createFlower(0, scale);
           const createStar5 = (scale, isGold) =>
             createFlower(isGold ? 1 : 2, scale);
           const createDiamond4 = (scale) => createFlower(2, scale);
-
-          // 羊拿的湯匙（手畫，1930 卡通風：黑粗框、銀色、白反光）
           const SPOON = {
             w: 64,
             h: 210,
             svg: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 210"><path d="M32 6C50 6 59 24 59 44C59 64 47 80 36 84L37 92C38 120 42 160 43 184C44 198 39 204 32 204C25 204 20 198 21 184C22 160 26 120 27 92L28 84C17 80 5 64 5 44C5 24 14 6 32 6Z" fill="#e4e0d6" stroke="#1d1414" stroke-width="5" stroke-linejoin="round"/><ellipse cx="33" cy="45" rx="17" ry="27" fill="#b8b2a6"/><path d="M17 36C17 24 23 16 30 14" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/><path d="M30 108L28 168" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round"/><circle cx="32" cy="188" r="6" fill="#e8b03c" stroke="#1d1414" stroke-width="3"/></svg>',
           };
-          // idx：第幾隻貓（0 起算）；不給就隨機（網址 ?cat= 優先）
           function createLamb(idx) {
             const root = new THREE.Group();
             const hop = new THREE.Group();
             root.add(hop);
-            // 動作圖：起跳／落下／踉蹌／歡呼＋跑步循環（ART.lambFrames.cycle，沒有就用跑 A／跑 B 兩張）
-            // 每張依原圖像素等比例換算；動作圖與跑步循環各自以自己那張合併圖的羊高為準（高 2.5），角色大小才一致
             const lambH = 2.5;
-            // 貓版：ART.cats 有四隻貓，每次載入隨機選一隻；跑步固定一張圖（不換圖）
-            // 網址加 ?cat=1～4 可指定某一隻（測試用）
             const cats = ART.cats || [];
             const pick = Number(
               new URLSearchParams(location.search).get("cat"),
@@ -5368,7 +5133,6 @@
             };
             const poseRef = FR.run1 || ART.lamb;
             const frames = {};
-            // 沒附圖的（例如只留尺寸的跑 A）不建貼圖；缺的動作最後用跑步圖代替
             const hasSvg = (a) => a && a.svg;
             ["run1", "run2", "jump", "fall", "stumble", "wave"].forEach((k) => {
               const a = hasSvg(FR[k])
@@ -5391,10 +5155,12 @@
             });
             const lambGeo = geo(new THREE.PlaneGeometry(1, 1));
             lambGeo.translate(0, 0.5, 0);
-            const bodyMat = artMat({ map: runFrames[0].tex });
+            const bodyMat = artMat({
+              map: runFrames[0].tex,
+            });
             const shadowMat = artMat({
               map: runFrames[0].tex,
-              color: 0x000000,
+              color: 0,
               opacity: 0.3,
               depthWrite: false,
             });
@@ -5404,16 +5170,20 @@
             const paperShadow = new THREE.Mesh(lambGeo, shadowMat);
             paperShadow.position.set(0.14, -0.13, -0.08);
             hop.add(paperShadow);
-            // 湯匙：握在前手（畫面右側）；握點在柄下 3 成處
             const spoonGeo = geo(new THREE.PlaneGeometry(1, 1));
             spoonGeo.translate(0, 0.214, 0);
             const spoonTex = artTex(SPOON, 320);
-            const spoon = new THREE.Mesh(spoonGeo, artMat({ map: spoonTex }));
+            const spoon = new THREE.Mesh(
+              spoonGeo,
+              artMat({
+                map: spoonTex,
+              }),
+            );
             const spoonShadow = new THREE.Mesh(
               spoonGeo,
               artMat({
                 map: spoonTex,
-                color: 0x000000,
+                color: 0,
                 opacity: 0.3,
                 depthWrite: false,
               }),
@@ -5423,7 +5193,6 @@
               m.scale.set((spoonLen * SPOON.w) / SPOON.h, spoonLen, 1);
               hop.add(m);
             });
-            // 各動作的手位置（占原圖寬高的比例）與湯匙角度（弧度，正值逆時針）
             const HAND = cat
               ? {
                   run: [0.91, 0.43, -0.35],
@@ -5436,12 +5205,11 @@
                   run: [0.875, 0.417, -0.35],
                   jump: [0.89, 0.215, -0.2],
                   fall: [0.866, 0.124, 0.15],
-                  stumble: [0.88, 0.525, -1.0],
+                  stumble: [0.88, 0.525, -1],
                   wave: [0.876, 0.215, -0.15],
                 };
             let cur = null;
             let flySpoonMat = null;
-            // k：動作名稱，或跑步循環的第幾張（數字）
             const setFrame = (k) => {
               const f = typeof k === "number" ? runFrames[k] : frames[k];
               if (f === cur) return;
@@ -5453,23 +5221,20 @@
               const [u, v, rot] = HAND[isRun ? "run" : k];
               const x = (u - 0.5) * f.w + 0.05;
               const y = (1 - v) * f.h - 0.04;
-              // 握拳（跑步）放身體後面讓拳頭蓋住柄；張開手時放前面
               spoon.position.set(x, y, isRun ? -0.02 : 0.02);
               spoonShadow.position.set(x + 0.09, y - 0.09, -0.085);
               spoon.rotation.z = spoonShadow.rotation.z = rot;
             };
             setFrame(0);
-
-            const halo = glowSprite(0xfff2c6, 0.16);
+            const halo = glowSprite(16773830, 0.16);
             halo.scale.set(6.2, 5.6, 1);
             halo.position.set(0.05, 1.25, -0.6);
             hop.add(halo);
-
             const shadow = new THREE.Mesh(
               geo(new THREE.CircleGeometry(1, 24)),
               (() => {
                 const m = new THREE.MeshBasicMaterial({
-                  color: 0x2a0602,
+                  color: 2754050,
                   transparent: true,
                   opacity: 0.32,
                   depthWrite: false,
@@ -5480,30 +5245,29 @@
             );
             shadow.position.set(0, 0.04, -0.25);
             root.add(shadow);
-
             return {
-              root,
-              hop,
-              halo,
-              shadow,
-              setFrame,
-              catIdx,
-              // 遊戲撞到障礙：手上的湯匙先藏起來，另外丟一支飛出去
+              root: root,
+              hop: hop,
+              halo: halo,
+              shadow: shadow,
+              setFrame: setFrame,
+              catIdx: catIdx,
               setSpoon(v) {
                 spoon.visible = spoonShadow.visible = v;
               },
               makeSpoon() {
-                if (!flySpoonMat) flySpoonMat = artMat({ map: spoonTex });
+                if (!flySpoonMat)
+                  flySpoonMat = artMat({
+                    map: spoonTex,
+                  });
                 const m = new THREE.Mesh(spoonGeo, flySpoonMat);
                 m.scale.copy(spoon.scale);
                 return m;
               },
               runN: runFrames.length,
-              // 跑步循環涵蓋一步（π）還是一整個步伐（2π）
               runPeriod: FR.cyclePerStep ? Math.PI : TAU,
             };
           }
-
           const coinMat = M.gold;
           const coinLineMat = M.ridge;
           const HOLE = 0.11;
@@ -5526,11 +5290,10 @@
             );
           })();
           const coinLineGeo = geo(new THREE.RingGeometry(0.31, 0.335, 40));
-          // 黑色描邊（配合 1930 卡通風的羊、菜）：外圈＋方孔框；粗細約等於羊的黑線
           const INK_W = 0.035;
           const coinInkMat = (() => {
             const m = new THREE.MeshBasicMaterial({
-              color: 0x1d1414,
+              color: 1905684,
               side: DS,
             });
             disposables.push(m);
@@ -5573,7 +5336,7 @@
             ink.position.z = 0.014;
             spin.add(ink);
             g.add(spin);
-            const glow = glowSprite(0xffd98a, 0.38);
+            const glow = glowSprite(16767370, 0.38);
             glow.scale.set(1.7, 1.7, 1);
             glow.position.z = -0.2;
             g.add(glow);
@@ -5581,7 +5344,6 @@
           })();
           coinTpl.scale.setScalar(1.3);
           const coinTpls = [coinTpl];
-
           const rectGeoCache = {};
           function rectGeo(w, h) {
             const key = w.toFixed(3) + "x" + h.toFixed(3);
@@ -5658,7 +5420,6 @@
           });
           const randomKbar = () =>
             kbarTpls[Math.floor(Math.random() * kbarTpls.length)].clone();
-
           const CLOUD_DESIGNS = [
             [
               ["P", 1, 9, 0],
@@ -5782,13 +5543,13 @@
             mesh.geometry = v.geo;
             mesh.userData.v = v;
           }
-
           const LS = 2;
           let lamb = createLamb();
           lamb.root.scale.setScalar(LS);
           world.add(lamb.root);
-          // 遊戲接力用：其他隻貓用到才建（建好留著重用）
-          const lambs = { [lamb.catIdx]: lamb };
+          const lambs = {
+            [lamb.catIdx]: lamb,
+          };
           const getLamb = (i) => {
             if (i < 0) return lamb;
             if (!lambs[i]) {
@@ -5797,7 +5558,6 @@
             }
             return lambs[i];
           };
-
           const terrain = new THREE.Group();
           world.add(terrain);
           const farHills = new THREE.Group();
@@ -5805,7 +5565,6 @@
           const groundDeco = new THREE.Group();
           terrain.add(farHills, midHills, groundDeco);
           let terrainGeos = [];
-
           const clouds = [];
           const CLOUD_N = 7;
           function cloudDepth(c) {
@@ -5814,7 +5573,7 @@
             const sc = [rand(1, 1.2), rand(0.85, 1), rand(0.7, 0.85)][tier];
             c.obj.scale.set(Math.random() < 0.5 ? -sc : sc, sc, 1);
             c.speed = [0.16, 0.11, 0.07][tier] * rand(0.85, 1.15);
-            c.obj.position.z = [-4.4, -4.6, -4.8][tier]; // 在背景菜（z -4.2）之後、遠山（z -5）之前
+            c.obj.position.z = [-4.4, -4.6, -4.8][tier];
             c.obj.renderOrder = -10 - tier;
           }
           const cloudY = (k) => {
@@ -5826,11 +5585,12 @@
             const c = createCloud();
             c.position.z = -3;
             world.add(c);
-            clouds.push({ obj: c, speed: rand(0.08, 0.16), phase: i });
+            clouds.push({
+              obj: c,
+              speed: rand(0.08, 0.16),
+              phase: i,
+            });
           }
-
-          // 地平線大菜：在遠山（z -5）與近山（z -2.5）之間，像一座座山慢速捲過
-          // opts.dishes：[{ orig, w, h }]，w／h＝原圖寬高；orig＝原色圖（平時自動轉淡灰階）
           const DISH_P = 0.3;
           const DISH_Y = 0.35;
           const dishGroup = new THREE.Group();
@@ -5841,7 +5601,6 @@
           let dishTotal = 0;
           let dishFeast = false;
           const dishMat = () => {
-            // 預乘 alpha 混色：透明像素不會把黑色混進菜的邊緣（避免黑邊）
             const m = new THREE.MeshBasicMaterial({
               transparent: true,
               depthWrite: false,
@@ -5854,7 +5613,6 @@
             disposables.push(m);
             return m;
           };
-          // 預乘模式下，不透明度要同時乘進顏色
           const dishOpacity = (m, o) => {
             m.opacity = o;
             m.color.setScalar(o);
@@ -5868,7 +5626,6 @@
             m.needsUpdate = true;
             m.userData.ready = true;
           };
-          // 只載原色圖一次：原色＝集滿後；平時用它轉出的淡灰階
           function loadDish(d, theme, orig) {
             const img = new Image();
             img.onload = () => {
@@ -5879,14 +5636,12 @@
               c.height = h;
               const cx = c.getContext("2d");
               cx.drawImage(img, 0, 0, w, h);
-              // 以 file:// 直接開檔時圖會被視為跨來源，WebGL 不能用：略過不畫
               let px;
               try {
                 px = cx.getImageData(0, 0, w, h);
               } catch (e) {
                 return;
               }
-              // 原色圖加飽和度（集滿時更鮮豔，畫面偏紅也不會顯得灰）
               const op = cx.getImageData(0, 0, w, h);
               const o = op.data;
               for (let i = 0; i < o.length; i += 4) {
@@ -5918,14 +5673,11 @@
             };
             img.src = d.orig;
           }
-          // 平時的單色：依亮度在 [暗, 亮] 兩色之間取色；DISH_IDLE＝平時不透明度
-          // 金橘單色：跟太陽、金幣、錦旗同色系
           const DISH_TINT = [
             [196, 96, 44],
             [255, 214, 140],
           ];
           const DISH_IDLE = 0.8;
-          // 集滿時原色圖的飽和度倍數（1＝不變）
           const DISH_SAT = 1.35;
           const dishItems = (Array.isArray(opts.dishes) ? opts.dishes : []).map(
             (d) => {
@@ -5938,10 +5690,19 @@
               g.add(new THREE.Mesh(dishGeo, theme), front);
               g.visible = false;
               dishGroup.add(g);
-              return { d, g, theme, orig, x: 0, w: 0, h: 0, mix: 0, hopAt: 0 };
+              return {
+                d: d,
+                g: g,
+                theme: theme,
+                orig: orig,
+                x: 0,
+                w: 0,
+                h: 0,
+                mix: 0,
+                hopAt: 0,
+              };
             },
           );
-          // 尺寸與間距只在版面改變時重算（單位＝世界單位，1 單位＝S px）
           function layoutDishes() {
             if (!dishItems.length) return;
             const Wpx = Wn * S;
@@ -5964,7 +5725,6 @@
             dishTotal = x;
             updateDishes(0);
           }
-          // 跳一下：與標題字 hopChar 同節奏（起跳拉長 → 落地壓扁 → 回彈）
           const easeOut = (t) => 1 - (1 - t) * (1 - t);
           function dishHop(k) {
             if (k <= 0 || k >= 1) return [0, 1, 1];
@@ -5986,7 +5746,6 @@
             dishItems.forEach((it) => {
               const m = it.w + 2;
               const x = ((((it.x - off + m) % T) + T) % T) - m;
-              // 每道菜起跳的那一刻才開始變回原色
               const since = elapsed - it.hopAt;
               if (dt) {
                 const goal = dishFeast && since >= 0 ? 1 : 0;
@@ -6007,7 +5766,6 @@
               if (it.orig.userData.ready) dishOpacity(it.orig, it.mix);
             });
           }
-
           const P_COUNT = 46;
           const pPos = new Float32Array(P_COUNT * 3);
           const pGeo = geo(new THREE.BufferGeometry());
@@ -6031,7 +5789,7 @@
           })();
           const pMat = new THREE.PointsMaterial({
             map: pTex,
-            color: 0xffe6b0,
+            color: 16770736,
             size: 36,
             sizeAttenuation: false,
             transparent: true,
@@ -6041,7 +5799,6 @@
           });
           disposables.push(pMat);
           world.add(new THREE.Points(pGeo, pMat));
-
           let W = 0;
           let H = 0;
           let CH = 0;
@@ -6062,7 +5819,6 @@
           const FAR_P = 22;
           const MID_P = 15;
           const DECO_GAP = 2.6;
-
           function hillShape(x0, x1, base, a1, a2, period, ph, bottom) {
             const s = new THREE.Shape();
             s.moveTo(x0, bottom);
@@ -6077,7 +5833,6 @@
             s.closePath();
             return s;
           }
-
           function rebuildTerrain() {
             terrainGeos.forEach((g) => g.dispose());
             terrainGeos = [];
@@ -6093,7 +5848,6 @@
               bevelEnabled: false,
               curveSegments: 4,
             });
-
             const farGeo = tg(
               new THREE.ExtrudeGeometry(
                 hillShape(
@@ -6112,7 +5866,6 @@
             const far = new THREE.Mesh(farGeo, M.hillFar);
             far.position.z = -5;
             farHills.add(far);
-
             const midGeo = tg(
               new THREE.ExtrudeGeometry(
                 hillShape(
@@ -6133,7 +5886,6 @@
             const mid = new THREE.Mesh(midGeo, M.hillMid);
             mid.position.z = -2.5;
             midHills.add(midGold, mid);
-
             const gs = new THREE.Shape();
             gs.moveTo(-3, 0);
             gs.lineTo(Wn + 3, 0);
@@ -6157,7 +5909,6 @@
             );
             rim.position.set(Wn / 2, -0.04, 0.62);
             terrain.add(rim);
-
             const n = Math.ceil((Wn + DECO_GAP * 2) / DECO_GAP) + 1;
             for (let i = 0; i < n; i++) {
               const f =
@@ -6165,7 +5916,6 @@
               f.position.set(i * DECO_GAP, -0.55, 0.62);
               groundDeco.add(f);
             }
-
             clouds.forEach((c, i) => {
               c.obj.position.x =
                 ((i + 0.3) / clouds.length) * (Wn + 8) + rand(-1, 1);
@@ -6180,7 +5930,6 @@
             }
             pGeo.attributes.position.needsUpdate = true;
           }
-
           function layout() {
             const w = mountEl.clientWidth;
             const h = mountEl.clientHeight;
@@ -6193,7 +5942,6 @@
             camera.far = camDist * 3;
             camera.position.set(W / 2, -H / 2, camDist);
             camera.lookAt(W / 2, -H / 2, 0);
-
             const mr = mountEl.getBoundingClientRect();
             let groundPx = H * 0.62;
             let runH = 180;
@@ -6233,14 +5981,12 @@
             layoutDishes();
             return true;
           }
-
           const SPEED = 6.6;
           const JUMP_H = 2.75;
-          const T_UP = 0.44; // 換成卡通動作圖後放慢一點（原 0.34），滯空比較有卡通感
+          const T_UP = 0.44;
           const GRAV = (2 * JUMP_H) / (T_UP * T_UP);
           const V_JUMP = GRAV * T_UP;
           const V_DOUBLE = V_JUMP * 0.9;
-          // 遊戲中會加速：跑速用 speed（示範模式固定 SPEED）；一次起跳的前進距離跟著跑速
           let speed = SPEED;
           const lead1 = () => speed * T_UP;
           const BODY_Y = 1.25 * LS;
@@ -6265,38 +6011,30 @@
           let haloBoost = 0;
           let haloHold = 0;
           let stumbleT = 0;
-
-          // 遊戲模式（第一次按「跳」開始）：四隻貓接力，每棒吃滿 GOAL 枚金幣換下一棒，每棒更快；
-          // 撞到障礙掉一支湯匙（共 3 支），掉光就結束；第 4 棒吃滿＝通關，四隻貓到畫面中間歡呼
-          // game：""＝示範（自動跑）、play、over（湯匙掉光）、clear（通關）
           const LEGS = 4;
           const GOALS = opts.goals || [20, 25, 30, 35];
           const LIVES = 3;
-          // 開始、換棒後：頭上倒數 3、2、1（可以跳，但吃不到金幣、也不會被撞）
           const GHOST_T = 3;
           let ghostT = 0;
-          // 這一棒吃滿了、等落地換棒
           let legDone = false;
-          // COMBO：連續吃到金幣（漏掉一枚或撞到就斷）；每 5 連加一倍，最多 ×5
           let combo = 0;
           let maxCombo = 0;
           let score = 0;
           let coinsTotal = 0;
           const comboMult = (c) => Math.min(5, 1 + Math.floor(c / 5));
-          // 結算：通關獎勵＋剩下的湯匙
           const stats = () => {
             const clear = game === "clear";
-            const clearBonus = clear ? 2000 : 0;
+            const clearBonus = clear ? 2e3 : 0;
             const lifeBonus = clear ? lives * 500 : 0;
             return {
-              clear,
-              score,
+              clear: clear,
+              score: score,
               coins: coinsTotal,
-              maxCombo,
+              maxCombo: maxCombo,
               leg: leg + 1,
-              lives,
-              clearBonus,
-              lifeBonus,
+              lives: lives,
+              clearBonus: clearBonus,
+              lifeBonus: lifeBonus,
               total: score + clearBonus + lifeBonus,
             };
           };
@@ -6316,18 +6054,16 @@
           let partyBloomT = 0;
           const flyers = [];
           const emit = (k, v) => typeof opts[k] === "function" && opts[k](v);
-
           const COIN_Z = -0.34;
-          // 同一排錢幣的最小間距（直徑約 0.91＋描邊、紙影，留空隙才不會看起來疊在一起）
           const COIN_GAP = 1.4;
           function addEntity(kind, wx, y, obj) {
             obj.position.set(wx - distRun, y, kind === "coin" ? COIN_Z : 0);
             world.add(obj);
             entities.push({
-              kind,
-              wx,
-              y,
-              obj,
+              kind: kind,
+              wx: wx,
+              y: y,
+              obj: obj,
               collected: false,
               t: 0,
               phase: Math.random() * TAU,
@@ -6340,7 +6076,6 @@
               y,
               coinTpls[Math.floor(Math.random() * coinTpls.length)].clone(),
             );
-
           const PATTERNS = [
             ["hurdle", 0.27],
             ["hurdleHigh", 0.16],
@@ -6357,7 +6092,6 @@
             }
             return "float";
           }
-
           function spawnPattern() {
             const kind = pickPattern();
             const cx = nextSpawn + 1.5;
@@ -6403,7 +6137,6 @@
             }
             lastKind = kind;
           }
-
           function resetRun() {
             entities.forEach((e) => world.remove(e.obj));
             entities.length = 0;
@@ -6416,7 +6149,6 @@
             jumpsUsed = 0;
             flipP = -1;
           }
-
           function doJump() {
             if (!airborne) {
               airborne = true;
@@ -6428,16 +6160,20 @@
               jumpsUsed = 2;
               vy = V_DOUBLE;
               flipP = 0;
-              const puff = glowSprite(0xfff4d0, 0.7);
+              const puff = glowSprite(16774352, 0.7);
               puff.position.set(lambX, lambY + 0.2 * LS, 0.4);
               puff.scale.set(0.6 * LS, 0.6 * LS, 1);
               world.add(puff);
-              bursts.push({ obj: puff, t: 0, grow: 1.8, peak: 0.3 });
+              bursts.push({
+                obj: puff,
+                t: 0,
+                grow: 1.8,
+                peak: 0.3,
+              });
               return true;
             }
             return false;
           }
-
           const flowerTpls = [
             createCamellia(0.62),
             createStar5(0.56, true),
@@ -6445,12 +6181,11 @@
             createDiamond4(0.5, true),
             createCamellia(0.5),
           ];
-          const bloomGlowTpl = glowSprite(0xffcf6a, 0.06);
+          const bloomGlowTpl = glowSprite(16764778, 0.06);
           bloomGlowTpl.position.z = -0.15;
           bloomGlowTpl.scale.set(1.7, 1.7, 1);
           const easeOutBack = (t) =>
             1 + 2.70158 * Math.pow(t - 1, 3) + 1.70158 * Math.pow(t - 1, 2);
-
           function addBloom(tpl, x, y, vx, vyy, s, life, rot, z) {
             const holder = new THREE.Group();
             holder.add(bloomGlowTpl.clone());
@@ -6461,21 +6196,19 @@
             holder.scale.setScalar(0.001);
             world.add(holder);
             blooms.push({
-              z,
+              z: z,
               obj: holder,
               flower: f,
-              x,
-              y,
-              vx,
+              x: x,
+              y: y,
+              vx: vx,
               vy: vyy,
-              s,
-              life,
-              rot,
+              s: s,
+              life: life,
+              rot: rot,
               t: 0,
             });
           }
-
-          // 吃到金幣噴花：每枚 3 朵（原 8 朵＋中間 1 朵大花，一排吃下來太多、蓋住角色）
           function spawnBloom(x, y) {
             const n = TIERS[Math.min(tier, 2)].blooms;
             const base = Math.random() * TAU;
@@ -6490,23 +6223,27 @@
                 y,
                 Math.cos(a) * sp,
                 Math.sin(a) * sp + 0.8,
-                rand(1.0, 1.4) * LS * 0.75,
+                rand(1, 1.4) * LS * 0.75,
                 rand(1.05, 1.35),
                 rand(-4, 4),
                 i % 4 === 1 ? 0.45 : -0.3,
               );
             }
           }
-
           function collect(e) {
             e.collected = true;
             e.t = 0;
             haloHold = 0.7;
-            const b = glowSprite(0xfff0b8, 0.95);
+            const b = glowSprite(16773304, 0.95);
             b.position.set(e.obj.position.x, e.y, COIN_Z);
             b.scale.set(0.6, 0.6, 1);
             world.add(b);
-            bursts.push({ obj: b, t: 0, grow: 2.4, peak: 0.22 });
+            bursts.push({
+              obj: b,
+              t: 0,
+              grow: 2.4,
+              peak: 0.22,
+            });
             spawnBloom(lambX, lambY + BODY_Y);
             let pts = 0;
             if (game === "play") {
@@ -6521,12 +6258,12 @@
               x: e.obj.position.x * S,
               y: -world.position.y - e.y * S,
               game: game === "play",
-              leg,
+              leg: leg,
               n: legCoins,
-              combo,
+              combo: combo,
               mult: comboMult(combo),
-              pts,
-              score,
+              pts: pts,
+              score: score,
             });
             if (game === "play" && legCoins >= GOALS[leg]) legDone = true;
           }
@@ -6535,9 +6272,6 @@
             combo = 0;
             emit("onCombo", 0);
           }
-
-          // ---- 遊戲 ----
-          // 前方一段的障礙推倒（換棒、開始時給新上場的貓一點空間）
           function clearAhead(range) {
             entities.forEach((e) => {
               if (e.kind !== "obstacle" || e.knocked) return;
@@ -6547,13 +6281,16 @@
               }
             });
           }
-          // 換貓：原本那隻往右跑出畫面，新的從左邊跑進來
           function swapCat(idx) {
             const next = getLamb(idx);
             if (next === lamb) return;
             if (exiting) world.remove(exiting.l.root);
             lamb.hop.visible = true;
-            exiting = { l: lamb, x: lambX, phase: runPhase };
+            exiting = {
+              l: lamb,
+              x: lambX,
+              phase: runPhase,
+            };
             lamb = next;
             lamb.root.visible = lamb.hop.visible = true;
             lamb.setSpoon(true);
@@ -6577,7 +6314,6 @@
             invulnT = 0;
             emit("onLeg", leg);
           }
-          // 撞到：只掉湯匙（不閃爍）；短暫無敵免得同一下連扣，之後手上換一支新的
           function hit() {
             lives--;
             stumbleT = 1;
@@ -6597,10 +6333,13 @@
             m.scale.multiplyScalar(LS);
             m.position.set(lambX + 0.6 * LS, lambY + BODY_Y + 0.3 * LS, 0.5);
             world.add(m);
-            flyers.push({ obj: m, vx: rand(1, 2.5), vy: rand(8, 10) });
+            flyers.push({
+              obj: m,
+              vx: rand(1, 2.5),
+              vy: rand(8, 10),
+            });
             lamb.setSpoon(false);
           }
-          // 頭上的倒數數字：第一次用到才畫（字型那時已載入）
           let cdSprite = null;
           let cdTex = null;
           function updateCountdown(on) {
@@ -6637,16 +6376,14 @@
               world.add(cdSprite);
             }
             const n = Math.min(3, Math.ceil(ghostT));
-            const f = n - ghostT; // 這個數字出現多久了（0～1）
+            const f = n - ghostT;
             cdSprite.material.map = cdTex[n - 1];
             cdSprite.visible = true;
             const pop = 1 + 0.5 * Math.max(0, 1 - f * 5);
             cdSprite.scale.set(1.9 * pop, 1.9 * pop, 1);
             cdSprite.material.opacity = f > 0.8 ? (1 - f) / 0.2 : 1;
-            // 固定在站立時的頭頂上方（不跟著跳，免得撞到左上的 HUD）
             cdSprite.position.set(lambX, 2.5 * LS + 0.9, 1);
           }
-          // 單純擺姿勢（換棒退場、通關歡呼用；不跑跳躍物理）
           function poseLamb(l, x, hopY, frame, face) {
             l.root.position.set(x, 0, 0);
             l.hop.position.set(0, hopY / LS, 0);
@@ -6663,7 +6400,6 @@
               p.goal = Wn / 2 + (k - (LEGS - 1) / 2) * gap;
             });
           }
-          // 通關：停下來，四隻貓依接力順序（左到右）站到中間
           function finish() {
             game = "clear";
             queuedJumps = [];
@@ -6674,10 +6410,23 @@
             partyBloomT = 0;
             party = order.map((ci, k) => {
               const l = getLamb(ci);
-              const p = { l, x: -2.5, y: 0, vy: 0, t: 0, delay: 0, face: 1 };
+              const p = {
+                l: l,
+                x: -2.5,
+                y: 0,
+                vy: 0,
+                t: 0,
+                delay: 0,
+                face: 1,
+              };
               p.phase = Math.random() * TAU;
               p.cheer = -k * 0.25;
-              if (l === lamb) Object.assign(p, { x: lambX, y: lambY, vy });
+              if (l === lamb)
+                Object.assign(p, {
+                  x: lambX,
+                  y: lambY,
+                  vy: vy,
+                });
               else if (exiting && exiting.l === l) {
                 p.x = exiting.x;
                 exiting = null;
@@ -6779,8 +6528,6 @@
             nextSpawn = Math.max(nextSpawn, distRun + Wn + 2);
             return true;
           }
-
-          // 回到示範模式：通關時只留目前這隻（其他退場），速度恢復、自動跑
           function endGame() {
             if (!game) return;
             party.forEach((p) => {
@@ -6808,12 +6555,10 @@
             lamb.hop.visible = true;
             nextSpawn = Math.max(nextSpawn, distRun + Wn + 2);
           }
-
           function step(dt) {
             elapsed += dt;
             if (game === "play") {
               legTime += dt;
-              // 每棒基本速度往上加，同一棒裡再慢慢加一點
               speed = LEG_SPEED[leg] + Math.min(1, legTime / 40) * 0.8;
             } else if (game) speed = Math.max(0, speed - dt * 8);
             invulnT = Math.max(0, invulnT - dt);
@@ -6827,7 +6572,6 @@
             stepExiting(dt);
             stepWorld(dt);
           }
-
           function stepExiting(dt) {
             for (let i = flyers.length - 1; i >= 0; i--) {
               const f = flyers[i];
@@ -6851,7 +6595,6 @@
               exiting = null;
             }
           }
-
           function stepLamb(dt) {
             if (game === "over") stumbleT = Math.max(stumbleT, 0.3);
             if (queuedJumps.length) {
@@ -6861,7 +6604,6 @@
                 doJump();
               }
             }
-
             const RUN_MAX = returning && !waypoints.length ? 4.8 : 7.5;
             const RUN_ACC = 16;
             const goal =
@@ -6889,7 +6631,6 @@
             const vx = moveV;
             const faceT = vx < -1.2 ? -1 : 1;
             facing += (faceT - facing) * (1 - Math.exp(-dt * 12));
-
             if (airborne) {
               vy -= GRAV * (Math.abs(vy) < V_JUMP * 0.25 ? 0.55 : 1) * dt;
               lambY += vy * dt;
@@ -6902,7 +6643,6 @@
                 landT = 1;
               }
             }
-
             let hopY = 0;
             let tilt = 0;
             let sx = 1;
@@ -6954,8 +6694,6 @@
             const fx =
               Math.sign(facing || 1) * Math.max(0.06, Math.abs(facing));
             lamb.hop.scale.set(sx * fx, sy, 1);
-            // 換動作圖：踉蹌 > 空中（上升／二段跳翻滾用起跳，下降用落下）> 剛吃到金幣歡呼 > 地上跑步循環
-            // 跑步：一個步伐（runPhase 走 2π，彈跳兩下）播完整個循環，第 0 張與正中那張對準落地；cyclePerStep 時每一步（π）播一輪
             const runK =
               Math.floor(
                 ((((runPhase % lamb.runPeriod) + lamb.runPeriod) %
@@ -6985,16 +6723,13 @@
             const hb = haloBoost * haloBoost * (3 - 2 * haloBoost);
             lamb.halo.material.opacity = 0.22 + hb * 0.4;
             lamb.halo.scale.set(6.2 * (1 + hb * 0.9), 5.6 * (1 + hb * 0.9), 1);
-            // 掉湯匙後過一下手上換一支新的（湯匙掉光就不再拿）
             if (game === "play" && invulnT <= 0) lamb.setSpoon(true);
             updateCountdown(game === "play" && ghostT > 0);
-            // 吃滿了：等落地才換棒（不在空中換貓）
             if (legDone && !airborne && game === "play") {
               legDone = false;
               nextLeg();
             }
           }
-
           function stepWorld(dt) {
             const lambC = lambY + BODY_Y;
             for (let i = entities.length - 1; i >= 0; i--) {
@@ -7020,7 +6755,6 @@
                     COIN_Z,
                   );
                   spin.rotation.z = Math.sin(elapsed * 1.6 + e.phase) * 0.12;
-                  // 倒數中（變暗）吃不到；遊戲中漏掉一枚（從貓身後過去）就斷 COMBO
                   if (
                     game !== "clear" &&
                     ghostT <= 0 &&
@@ -7042,13 +6776,11 @@
                   Math.abs(x - lambX) < ud.halfW + 0.75 * LS &&
                   lambY < ud.h - 0.15
                 ) {
-                  // 倒數中、剛掉湯匙的短暫無敵：直接穿過去
                   if (game === "play" && (ghostT > 0 || invulnT > 0))
                     e.passed = true;
                   else {
                     e.knocked = true;
                     e.t = 0;
-                    // 遊戲中撞到：掉一支湯匙
                     if (game !== "play") stumbleT = 1;
                     else hit();
                   }
@@ -7063,7 +6795,6 @@
                 entities.splice(i, 1);
               }
             }
-
             for (let i = bursts.length - 1; i >= 0; i--) {
               const b = bursts[i];
               b.t += dt / 0.9;
@@ -7077,7 +6808,6 @@
                 bursts.splice(i, 1);
               }
             }
-
             for (let i = blooms.length - 1; i >= 0; i--) {
               const b = blooms[i];
               b.t += dt;
@@ -7098,7 +6828,6 @@
               b.obj.scale.setScalar(Math.max(0.001, b.s * open * fade));
               b.flower.rotation.z += b.rot * dt;
             }
-
             const flicker = 0.4 + Math.random() * 0.25;
             entities.forEach((e) => {
               if (e.kind !== "obstacle") return;
@@ -7106,7 +6835,6 @@
                 if (ch.isSprite) ch.scale.set(flicker, flicker, 1);
               });
             });
-
             farHills.position.x = -((distRun * 0.18) % FAR_P);
             midHills.position.x = -((distRun * 0.42) % MID_P);
             groundDeco.position.x = -(distRun % DECO_GAP);
@@ -7132,11 +6860,9 @@
             }
             pGeo.attributes.position.needsUpdate = true;
           }
-
           function render() {
             renderer.render(scene, camera);
           }
-
           let rafId = 0;
           let visible = true;
           let last = 0;
@@ -7147,11 +6873,10 @@
             const gap = now - last;
             if (gap < TIERS[tier].minGap) return;
             last = now;
-            step(Math.min(0.05, Math.max(0.001, gap / 1000)));
+            step(Math.min(0.05, Math.max(0.001, gap / 1e3)));
             render();
             govern(gap);
           }
-
           let frozen = false;
           let warm = 0;
           let gSum = 0;
@@ -7170,7 +6895,6 @@
             gSum = gN = 0;
             slowRuns = avg > (tier < 2 ? 24 : 50) ? slowRuns + 1 : 0;
             if (slowRuns < 2) return;
-            // 遊戲中不降到凍結（凍結會停掉遊戲）
             if (
               tier === 2 &&
               (game || airborne || waypoints.length || returning)
@@ -7204,7 +6928,6 @@
             queuedJumps = [];
             render();
           }
-
           function start() {
             if (reduced || frozen || rafId || !visible) return;
             last = performance.now();
@@ -7216,7 +6939,6 @@
             if (rafId) cancelAnimationFrame(rafId);
             rafId = 0;
           }
-
           function staticFrame() {
             distRun = 0;
             while (nextSpawn < Wn + 6) spawnPattern();
@@ -7232,7 +6954,6 @@
             updateDishes(0);
             render();
           }
-
           let resizeRaf = 0;
           function onResize() {
             if (resizeRaf) return;
@@ -7249,14 +6970,12 @@
               }
             });
           }
-
           const ro =
             "ResizeObserver" in global ? new ResizeObserver(onResize) : null;
           if (ro) {
             ro.observe(mountEl);
             runwayEl && ro.observe(runwayEl);
           } else global.addEventListener("resize", onResize);
-
           const io =
             "IntersectionObserver" in global
               ? new IntersectionObserver(
@@ -7264,11 +6983,12 @@
                     visible = !!(entries[0] && entries[0].isIntersecting);
                     visible ? start() : stop();
                   },
-                  { threshold: 0 },
+                  {
+                    threshold: 0,
+                  },
                 )
               : null;
           io && io.observe(canvas);
-
           layout();
           resetRun();
           if (reduced) staticFrame();
@@ -7280,22 +7000,18 @@
           canvas.style.opacity = 1;
           pGeo.setDrawRange(0, TIERS[tier].points);
           report();
-
           return {
             jump() {
               if (reduced || frozen || game === "over" || game === "clear")
                 return false;
               return doJump();
             },
-            // 結束遊戲、回到示範模式（自動跑）
             endGame() {
               endGame();
             },
-            // 開始／重新開始遊戲（從第 1 棒、3 支湯匙）；回傳接力順序（貓的編號）
             startGame() {
               return startGame() ? order.slice() : null;
             },
-
             act(maxPx) {
               if (reduced || frozen || !visible || game) return;
               if (
@@ -7333,10 +7049,8 @@
               spawnBloom(lambX, lambY + BODY_Y);
               queuedJumps = airborne ? [0.05] : [0, 0.24];
             },
-            // 金幣集滿：地平線大菜從主題色淡入原色
             feast(on) {
               dishFeast = !!on;
-              // 等「億」翻出來（約 0.95 秒）才由左到右依序跳起、變色
               dishItems.forEach((it) => {
                 const k = clamp(it.g.position.x / Wn, 0, 1);
                 it.hopAt = elapsed + 0.95 + k * 0.3;
@@ -7364,7 +7078,6 @@
             },
           };
         }
-
         global.createKvRunner = createKvRunner;
       })(window);
     </script>
@@ -7375,13 +7088,12 @@
       crossorigin="anonymous"
     ></script>
     <script>
-      const { createApp } = Vue;
+      const { createApp: createApp } = Vue;
 
       const prefersReducedMotion = () =>
         window.matchMedia &&
         window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-      // 背景餐點（地平線大菜，畫在 KV 跑道的遠山與近山之間）：Gemini 設計的台式辦桌菜轉 SVG；w／h＝相對大小，svg＝原色圖（內嵌），依序由右往左捲過
       const KV_DISHES = [
         {
           name: "sashimi",
@@ -7466,25 +7178,19 @@
             kvStarted: false,
             kvCoins: 0,
             kvBack: false,
-            // 示範模式「得億」要吃的金幣數
             kvGoal: 10,
-            // 遊戲每棒要吃的金幣數；網址加 ?goal=2 可全部改少（測試接力、通關用）
             kvGoals: (() => {
               const g = Number(
                 new URLSearchParams(location.search).get("goal"),
               );
               return g ? [g, g, g, g] : [20, 25, 30, 35];
             })(),
-
             kvScore: 0,
             kvCombo: 0,
             kvMult: 1,
-            // 結算（跑酷那邊算好的 stats）與最高紀錄（存在 localStorage）
             kvStats: null,
-            // 歷史高分：localStorage「kv2027-scores」，前 5 名；kvRank＝這一局排第幾（-1＝沒進榜）
             kvHistory: [],
             kvRank: -1,
-            // 遊戲：""＝示範、play、over（湯匙掉光）、clear（通關）
             kvGame: "",
             kvLeg: 1,
             kvLives: 3,
@@ -7510,14 +7216,13 @@
                   main: ["板南線", "國父紀念館站", "捷運 5 號出口"],
                   lines: [
                     "出站後搭手扶梯／階梯下樓到 B2，沿麥當勞方向（花園綠廊）直行。",
-                    "依「巨蛋國際中心／大巨蛋 5 號 GATE」指標持續往前，島語就在大巨蛋球場 5 號 GATE 對面，步行約 7\u2060～\u20608 分鐘。",
+                    "依「巨蛋國際中心／大巨蛋 5 號 GATE」指標持續往前，島語就在大巨蛋球場 5 號 GATE 對面，步行約 7⁠～⁠8 分鐘。",
                   ],
                 },
                 {
                   label: "開車／機車／計程車",
                   mode: "driving",
                   navLabel: "逸仙路入口",
-                  // 逸仙路「汽計程車入口」（OpenStreetMap；臺北大巨蛋官網出入口圖：汽車、機車、計程車分道）
                   dest: "25.04264,121.56191",
                   main: ["由逸仙路進入", "大巨蛋停車場"],
                   lines: [
@@ -7525,7 +7230,6 @@
                     "汽車建議停 B3 的 L 區、Q 區 L04 附近，或 B4 的 H 區、D 區 D07 附近（靠近忠孝東路出口），再搭 103／104 號電梯到 B2，往大巨蛋球場 5 號 GATE 方向，右側即是。",
                     "計程車／接送：在停車場逸仙路口前下車，搭前方電扶梯下 B2，右轉即抵達。",
                   ],
-                  // 費率小表格：兩欄＝汽車／機車
                   fees: {
                     cols: ["汽車", "機車"],
                     rows: [
@@ -7557,29 +7261,45 @@
               ],
               letter:
                 "謝謝大家這一年的辛勞，歲末年終，誠摯邀請您一同歡聚，迎接嶄新的一年！",
-              // 倒數狀態用（即將開始／開始了／明年再聚）；結束時間依島語週四晚餐 17:30～21:00
               start: "2027-01-07T17:30:00+08:00",
               end: "2027-01-07T21:00:00+08:00",
             },
           };
         },
         computed: {
-          // 主標下方膠囊：倒數 N 天 → 倒數 X 小時 → 即將開始 → 開始了 → 結束
           countdown() {
             const start = new Date(this.event.start).getTime();
             const end = new Date(this.event.end).getTime();
             const ms = start - this.now;
-            const H = 3600e3;
-            if (this.now >= end) return { pre: "明年再聚", n: null };
-            if (ms <= 0) return { pre: "開始了，快來！", n: null };
-            if (ms < H) return { pre: "即將開始", n: null };
+            const H = 36e5;
+            if (this.now >= end)
+              return {
+                pre: "明年再聚",
+                n: null,
+              };
+            if (ms <= 0)
+              return {
+                pre: "開始了，快來！",
+                n: null,
+              };
+            if (ms < H)
+              return {
+                pre: "即將開始",
+                n: null,
+              };
             if (ms < 24 * H)
-              return { pre: "倒數", n: Math.ceil(ms / H), post: "小時" };
-            // 以台灣日期算天數
+              return {
+                pre: "倒數",
+                n: Math.ceil(ms / H),
+                post: "小時",
+              };
             const day = (t) => Math.floor((t + 8 * H) / (24 * H));
-            return { pre: "倒數", n: day(start) - day(this.now), post: "天" };
+            return {
+              pre: "倒數",
+              n: day(start) - day(this.now),
+              post: "天",
+            };
           },
-          // 遊戲中吃滿只是換棒；通關（或示範）才放「得億」大菜
           kvGoalNow() {
             return this.kvGame ? this.kvGoals[this.kvLeg - 1] : this.kvGoal;
           },
@@ -7590,7 +7310,6 @@
               this.kvGame !== "over"
             );
           },
-
           kvResultOn() {
             return (
               (this.kvGame === "over" || this.kvGame === "clear") &&
@@ -7611,8 +7330,18 @@
           keyInfo() {
             const e = this.event;
             return [
-              { label: "日期", en: "Date", value: e.date, note: e.year },
-              { label: "時間", en: "Time", value: e.time, note: "入場" },
+              {
+                label: "日期",
+                en: "Date",
+                value: e.date,
+                note: e.year,
+              },
+              {
+                label: "時間",
+                en: "Time",
+                value: e.time,
+                note: "入場",
+              },
               {
                 label: "地點",
                 en: "Venue",
@@ -7632,14 +7361,15 @@
           "countdown.pre"() {
             this.$nextTick(() => this.placeSun());
           },
-          // 「跳」按鈕換成結果卡時，鍵盤焦點移到「再挑戰」
           kvGame(v) {
             if (v !== "over" && v !== "clear") return;
             if (document.activeElement !== this.$refs.kvJumpBtn) return;
             this.$nextTick(
               () =>
                 this.$refs.kvAgainBtn &&
-                this.$refs.kvAgainBtn.focus({ preventScroll: true }),
+                this.$refs.kvAgainBtn.focus({
+                  preventScroll: true,
+                }),
             );
           },
           kvRich(v) {
@@ -7654,8 +7384,6 @@
           },
         },
         methods: {
-          // Google 地圖導航：依交通方式帶入 travelmode
-          // dest：GPS 座標「緯度,經度」（停車場入口）；沒給就導到餐廳
           navUrl(mode, dest) {
             return (
               "https://www.google.com/maps/dir/?api=1&destination=" +
@@ -7670,10 +7398,15 @@
             setTimeout(this.hideLoader, Math.max(0, MAX - performance.now()));
             const urls = [
               ...document.querySelectorAll("link[data-kv-script]"),
-            ].map((l) => ({ href: l.href, integrity: l.integrity }));
+            ].map((l) => ({
+              href: l.href,
+              integrity: l.integrity,
+            }));
             const idle = (fn) =>
               window.requestIdleCallback
-                ? requestIdleCallback(fn, { timeout: 1500 })
+                ? requestIdleCallback(fn, {
+                    timeout: 1500,
+                  })
                 : setTimeout(fn, 150);
             const next = () => {
               if (this._kvGone) return;
@@ -7731,7 +7464,6 @@
                   "data:image/svg+xml;charset=utf-8," +
                   encodeURIComponent(d.svg),
               })),
-              // 遊戲中以跑酷那邊的計數為準（n＝這一棒第幾枚）；飛到「益」才更新
               onCoin: (pos) => {
                 const id = this._gameId;
                 if (pos.game && this.kvGame === "play") {
@@ -7756,7 +7488,6 @@
                   this.yiKick();
                 });
               },
-              // 換棒：等最後一枚金幣飛進「益」再歸零
               onLeg: (leg) => {
                 const id = this._gameId;
                 setTimeout(() => {
@@ -7795,12 +7526,12 @@
             this.kvPlayable = !!this._kvRunner && !reduced;
             this.kvIdle();
           },
-          kvIdle(wait = 6000) {
+          kvIdle(wait = 6e3) {
             clearTimeout(this._kvIdleTimer);
             if (!this.kvPlayable) return;
             this._kvIdleTimer = setTimeout(() => {
               if (!document.hidden) this.kvAct();
-              this.kvIdle(7000 + Math.random() * 4000);
+              this.kvIdle(7e3 + Math.random() * 4e3);
             }, wait);
           },
           kvAct() {
@@ -7813,7 +7544,7 @@
             this._kvRunner.act(maxPx);
           },
           flyCoin(pos, done) {
-            const { kv, yiHop } = this.$refs;
+            const { kv: kv, yiHop: yiHop } = this.$refs;
             if (!pos || !kv || !yiHop || prefersReducedMotion()) return done();
             const k = kv.getBoundingClientRect();
             const y = yiHop.getBoundingClientRect();
@@ -7853,7 +7584,11 @@
             if (prefersReducedMotion()) return;
             el.animate(
               [
-                { translate: "0 0", scale: "1 1", easing: "ease-out" },
+                {
+                  translate: "0 0",
+                  scale: "1 1",
+                  easing: "ease-out",
+                },
                 {
                   translate: "0 -0.2em",
                   scale: "0.96 1.05",
@@ -7866,14 +7601,19 @@
                   offset: 0.7,
                   easing: "ease-out",
                 },
-                { translate: "0 0", scale: "1 1" },
+                {
+                  translate: "0 0",
+                  scale: "1 1",
+                },
               ],
-              { duration: 560, delay },
+              {
+                duration: 560,
+                delay: delay,
+              },
             );
           },
           yiTap(e) {
             if (this.kvBack) return;
-            // 遊戲中「益」是這一棒的金幣量表，不能點掉
             if (!this.kvRich || this.kvGame) return this.hopChar(e);
             if (performance.now() - this._richAt < 1400) return;
             this.kvCoins = 0;
@@ -7892,7 +7632,9 @@
                 transform: `rotate(${r}deg)`,
                 easing: "ease-in-out",
               })),
-              { duration: 1900 },
+              {
+                duration: 1900,
+              },
             );
           },
           yiKick() {
@@ -7928,7 +7670,7 @@
             if (w.raf) return;
             w.last = performance.now();
             const tick = (now) => {
-              const dt = Math.min((now - w.last) / 1000, 0.033);
+              const dt = Math.min((now - w.last) / 1e3, 0.033);
               w.last = now;
               if (hop.getBoundingClientRect().bottom > 0) {
                 const spring = (p, v, to, k, d) => {
@@ -7956,7 +7698,7 @@
             w.raf = requestAnimationFrame(tick);
           },
           placeSun() {
-            const { kv, kvSun, kvRunway } = this.$refs;
+            const { kv: kv, kvSun: kvSun, kvRunway: kvRunway } = this.$refs;
             if (!kv || !kvSun || !kvRunway) return;
             const k = kv.getBoundingClientRect();
             const r = kvRunway.getBoundingClientRect();
@@ -8015,7 +7757,6 @@
             const s = Math.max(-0.12, Math.min(0.12, -w.y * 0.5));
             this.$refs.yiHop.style.transform = `translateY(${w.y.toFixed(3)}em) rotate(${w.rot.toFixed(2)}deg) scale(${(1 - s * 0.6).toFixed(3)}, ${(1 + s).toFixed(3)})`;
           },
-          // 第一次按「跳」開始遊戲；結果畫面的「再挑戰／再玩一次」從第 1 棒重來
           kvEnd(state, stats) {
             this.kvStats = stats;
             this.kvScore = stats.total;
@@ -8045,7 +7786,6 @@
             } catch (e) {}
             return Array.isArray(list) ? list : [];
           },
-          // 結果卡的「結束」：回到首頁示範模式（自動跑、錦旗與倒數回來）
           kvEndGame() {
             if (!this._kvRunner) return;
             this._kvRunner.endGame();
@@ -8063,13 +7803,14 @@
             this.$nextTick(() => {
               const btn = this.$refs.kvJumpBtn;
               if (btn && document.activeElement === document.body)
-                btn.focus({ preventScroll: true });
+                btn.focus({
+                  preventScroll: true,
+                });
             });
           },
           kvStartGame() {
             const order = this._kvRunner && this._kvRunner.startGame();
             if (!order) return false;
-
             this._gameId = (this._gameId || 0) + 1;
             clearTimeout(this._backTimer);
             this.kvBack = false;
@@ -8085,7 +7826,9 @@
             this.$nextTick(() => {
               const btn = this.$refs.kvJumpBtn;
               if (btn && document.activeElement === document.body)
-                btn.focus({ preventScroll: true });
+                btn.focus({
+                  preventScroll: true,
+                });
             });
             return true;
           },
@@ -8104,12 +7847,10 @@
           },
         },
         mounted() {
-          // 倒數：每 30 秒更新；切回分頁時立即更新
           this.kvHistory = this.kvLoadScores();
           this._tick = () => (this.now = Date.now());
-          this._clock = setInterval(this._tick, 30e3);
+          this._clock = setInterval(this._tick, 3e4);
           document.addEventListener("visibilitychange", this._tick);
-
           requestAnimationFrame(() => {
             this.placeSun();
             this.loadKvRunner();
@@ -8142,7 +7883,7 @@
         },
       }).mount("#app");
     </script>
-    <!-- 回到頂端：捲過 KV 才出現 -->
+
     <button
       type="button"
       id="toTop"
@@ -8160,9 +7901,15 @@
         btn.hidden = false;
         const onScroll = () =>
           btn.classList.toggle("is-on", scrollY > innerHeight * 0.8);
-        addEventListener("scroll", onScroll, { passive: true });
+        addEventListener("scroll", onScroll, {
+          passive: true,
+        });
         onScroll();
-        btn.addEventListener("click", () => scrollTo({ top: 0 }));
+        btn.addEventListener("click", () =>
+          scrollTo({
+            top: 0,
+          }),
+        );
       })();
     </script>
   </body>
