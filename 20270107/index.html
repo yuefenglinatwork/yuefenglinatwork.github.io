@@ -3321,7 +3321,8 @@
                       ? '跳躍，空中再按一次可二段跳'
                       : '開始遊戲：讓貓跳躍，空中再按一次可二段跳'
                   "
-                  @pointerdown.prevent="kvJump"
+                  @pointerdown.prevent="kvGame && kvJump()"
+                  @click="kvGame || kvJump()"
                   @keydown.enter.prevent="kvJump"
                   @keydown.space.prevent="kvJump"
                 >
@@ -4562,31 +4563,32 @@
           } catch (e) {
             return null;
           }
+          const coarse = !!(
+            global.matchMedia && matchMedia("(pointer: coarse)").matches
+          );
+          // 手機螢幕多為 3 倍像素，解析度太低會糊
           const TIERS = [
             {
-              dpr: 2,
+              dpr: coarse ? 2.5 : 2,
               points: 46,
               blooms: 3,
               minGap: 10,
             },
             {
-              dpr: 1.5,
+              dpr: coarse ? 2 : 1.5,
               points: 28,
               blooms: 3,
               minGap: 10,
             },
             {
-              dpr: 1,
+              dpr: coarse ? 1.25 : 1,
               points: 16,
               blooms: 2,
               minGap: 10,
             },
           ];
           const mem = (global.navigator && navigator.deviceMemory) || 8;
-          const coarse = !!(
-            global.matchMedia && matchMedia("(pointer: coarse)").matches
-          );
-          let tier = mem <= 2 ? 2 : mem <= 4 || coarse ? 1 : 0;
+          let tier = mem <= 2 ? 2 : mem <= 4 ? 1 : 0;
           const applyDpr = () =>
             renderer.setPixelRatio(
               Math.min(global.devicePixelRatio || 1, TIERS[tier].dpr),
@@ -6649,7 +6651,9 @@
             if (gSum < 1500) return;
             const avg = gSum / gN;
             gSum = gN = 0;
-            slowRuns = avg > (tier < 2 ? 24 : 50) ? slowRuns + 1 : 0;
+            // 手機省電模式固定 30fps（約 33ms），不算跑不動
+            const limit = tier < 2 ? (coarse ? 38 : 24) : 50;
+            slowRuns = avg > limit ? slowRuns + 1 : 0;
             if (slowRuns < 2) return;
             if (
               tier === 2 &&
@@ -7270,6 +7274,8 @@
             this._kvKey = (e) => {
               if (!this.kvPlayable || e.repeat) return;
               if (e.code !== "Space" && e.code !== "ArrowUp") return;
+              // ↑ 是捲動鍵，只在遊戲中當跳躍，不拿來開始遊戲
+              if (e.code === "ArrowUp" && !this.kvGame) return;
               const tag = (e.target && e.target.tagName) || "";
               if (/^(INPUT|TEXTAREA|SELECT|BUTTON|A)$/.test(tag)) return;
               if (e.target && e.target.isContentEditable) return;
@@ -7281,6 +7287,10 @@
               this.kvJump();
             };
             window.addEventListener("keydown", this._kvKey);
+            this._kvScroll = () => (this._scrollAt = performance.now());
+            window.addEventListener("scroll", this._kvScroll, {
+              passive: true,
+            });
             this.kvPlayable = !!this._kvRunner && !reduced;
             this.kvIdle();
           },
@@ -7610,6 +7620,9 @@
           },
           kvJump() {
             if (!this._kvRunner) return;
+            // 正在捲動或剛捲完，不要誤開遊戲
+            if (!this.kvGame && performance.now() - (this._scrollAt || -1e3) < 500)
+              return;
             if (!this.kvGame && this.kvPlayable) this.kvStartGame();
             this._kvRunner.jump();
             this.kvIdle();
@@ -7656,6 +7669,8 @@
             document.fonts.removeEventListener &&
             document.fonts.removeEventListener("loadingdone", this._onFonts);
           this._kvKey && window.removeEventListener("keydown", this._kvKey);
+          this._kvScroll &&
+            window.removeEventListener("scroll", this._kvScroll);
         },
       }).mount("#app");
     </script>
