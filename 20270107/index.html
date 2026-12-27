@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="version" content="202612280126" />
+    <meta name="version" content="202612280147" />
     <meta name="format-detection" content="telephone=no" />
     <meta name="robots" content="noindex, nofollow" />
     <meta
@@ -24,11 +24,11 @@
     />
     <meta
       property="og:image"
-      content="https://yuefenglinatwork.github.io/20270107/og.png?v=202612280126"
+      content="https://yuefenglinatwork.github.io/20270107/og.png?v=202612280147"
     />
     <meta property="og:image:type" content="image/png" />
-    <meta property="og:image:width" content="2400" />
-    <meta property="og:image:height" content="1260" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content="羊羊的益｜2027 客服處尾牙" />
     <meta name="twitter:card" content="summary_large_image" />
 
@@ -1795,43 +1795,148 @@
         font-size: 0.7em;
       }
 
-      .kv-combo {
+      .kv-bonus {
         position: absolute;
         left: 50%;
-        top: calc(100% + 0.35rem);
+        top: calc(100% + 0.6em);
         translate: -50% 0;
         z-index: 10;
+        display: flex;
+        gap: 0.5em;
+        font-size: 0.86em;
+        line-height: 1;
+        pointer-events: none;
+      }
+
+      .kv-bonus > p {
+        position: relative;
+        display: flex;
+        align-items: center;
+        gap: 0.4em;
         margin: 0;
+        padding: 0.3em 0.7em;
+        border: 2px solid #1d1414;
+        border-radius: 999px;
+        background: #4a0a0c;
         color: #fff4dc;
-        font-size: clamp(1rem, 0.8rem + 1vw, 1.4rem);
+        font-variant-numeric: tabular-nums;
+      }
+
+      .kv-bonus b {
+        color: #f9d57e;
+        font-size: 1.2em;
+      }
+
+      .kv-bonus .kv-mult {
+        min-width: 1.9em;
+        padding: 0.12em 0.3em;
+        border-radius: 0.4em;
+        background: rgb(255 244 220 / 0.2);
+        color: #fff4dc;
+        text-align: center;
+        animation: kv-combo-pop 0.4s cubic-bezier(0.3, 1.8, 0.5, 1);
+      }
+
+      .kv-bonus .kv-mult.is-up {
+        background: #f9d57e;
+        color: #1d1414;
+      }
+
+      .kv-bonus .kv-mult.is-max {
+        background: #ff8a3c;
+      }
+
+      .kv-pips {
+        display: flex;
+        gap: 0.16em;
+      }
+
+      .kv-pips i {
+        width: 0.42em;
+        height: 0.85em;
+        border-radius: 0.15em;
+        background: rgb(255 244 220 / 0.25);
+      }
+
+      .kv-pips i.is-on {
+        background: #f9d57e;
+      }
+
+      .kv-bonus > p.is-broken {
+        background: #1d1414;
+        animation: kv-shake 0.4s linear;
+      }
+
+      .kv-pts {
+        position: absolute;
+        left: 0;
+        top: 0;
+        z-index: 30;
+        color: #fff4dc;
+        font-size: 1.15rem;
         font-weight: 900;
-        font-style: italic;
-        letter-spacing: 0.04em;
         line-height: 1;
         text-shadow:
           0 2px 0 #1d1414,
           2px 0 0 #1d1414,
           -2px 0 0 #1d1414,
-          0 -2px 0 #1d1414,
-          0 4px 0 #7a0d10;
+          0 -2px 0 #1d1414;
         pointer-events: none;
-        white-space: nowrap;
-        animation: kv-combo-pop 0.35s cubic-bezier(0.3, 1.8, 0.5, 1);
       }
 
-      .kv-combo b {
+      .kv-pts.is-up {
         color: #f9d57e;
-        font-size: 1.6em;
+        font-size: 1.45rem;
       }
 
-      .kv-combo span {
+      .kv-pts.is-max {
         color: #ffb15a;
+        font-size: 1.75rem;
       }
 
       @keyframes kv-combo-pop {
         from {
-          transform: scale(1.35);
+          transform: scale(1.7);
         }
+      }
+
+      @keyframes kv-shake {
+        25% {
+          transform: translateX(-0.3em);
+        }
+        75% {
+          transform: translateX(0.3em);
+        }
+      }
+
+      .kv-hud-sum > span {
+        transition: opacity 0.2s;
+      }
+
+      .kv-hud-sum > .is-wait,
+      .kv-hud-best.is-wait {
+        opacity: 0;
+      }
+
+      .kv-hud-sum > .is-in b {
+        display: inline-block;
+        animation: kv-combo-pop 0.4s cubic-bezier(0.3, 1.8, 0.5, 1);
+      }
+
+      .kv-hud-sum {
+        flex-basis: 100%;
+        display: grid;
+        grid-template-columns: auto auto;
+        justify-content: center;
+        gap: 0.2em 1.4em;
+        margin: 0;
+        font-size: 0.9em;
+        font-variant-numeric: tabular-nums;
+      }
+
+      .kv-hud-sum b {
+        margin-left: 0.25em;
+        color: #c8191e;
       }
 
       .kv-hud.is-result {
@@ -1839,6 +1944,33 @@
         grid-template-columns: repeat(3, auto);
         justify-content: center;
         border-radius: 1.1em;
+      }
+
+      @media (min-width: 1024px) and (max-height: 900px) {
+        .kv-hud.is-result {
+          font-size: 1.2rem;
+        }
+      }
+
+      /* 手機橫放：高度不夠，整組縮小 */
+      @media (max-height: 500px) {
+        .kv-hud,
+        .kv-hud.is-result {
+          font-size: 1rem;
+        }
+      }
+
+      /* 很窄的手機：記分板不要超出畫面 */
+      @media (max-width: 359px) {
+        .kv-hud {
+          gap: 0.5em;
+          padding-inline: 0.7em;
+        }
+
+        .kv-hud-coins,
+        .kv-hud-score {
+          font-size: 0.95rem;
+        }
       }
 
       .kv-hud-result {
@@ -3230,18 +3362,34 @@
                       <p class="kv-hud-result-title">
                         {{ kvGame === 'clear' ? '通關！' : '湯匙掉光了' }}
                         <b
-                          >{{ kvStats.total.toLocaleString() }}<small
+                          >{{ kvSumTotal.toLocaleString() }}<small
                             >分</small
                           ></b
                         >
                       </p>
                       <p
                         class="kv-hud-best"
-                        :class="{ 'is-new': kvRank === 0 }"
+                        :class="{ 'is-new': kvRank === 0, 'is-wait': kvSumStep < 2 }"
                       >
                         {{ kvRank === 0 ? '新紀錄！' : '最高' }}<b
                           >{{ kvBest.toLocaleString() }}</b
                         >
+                      </p>
+                      <p class="kv-hud-sum">
+                        <span>錢幣<b>{{ kvStats.score.toLocaleString() }}</b></span>
+                        <template v-if="kvStats.clear">
+                          <span :class="kvSumStep < 1 ? 'is-wait' : 'is-in'"
+                            >通關<b
+                              >+{{ kvStats.clearBonus.toLocaleString() }}</b
+                            ></span
+                          >
+                          <span :class="kvSumStep < 2 ? 'is-wait' : 'is-in'"
+                            >湯匙×{{ kvStats.lives }}<b
+                              >+{{ kvStats.lifeBonus.toLocaleString() }}</b
+                            ></span
+                          >
+                        </template>
+                        <span>最高 COMBO<b>{{ kvStats.maxCombo }}</b></span>
                       </p>
                       <div class="kv-hud-btns">
                         <button
@@ -3262,16 +3410,31 @@
                       </div>
                     </div>
 
-                    <p
-                      v-if="kvGame === 'play' && kvCombo >= 3"
-                      :key="kvCombo"
-                      class="kv-combo"
+                    <div
+                      v-if="kvGame === 'play'"
+                      class="kv-bonus"
                       aria-hidden="true"
                     >
-                      <b>{{ kvCombo }}</b> COMBO<span v-if="kvMult > 1">
-                        ×{{ kvMult }}</span
-                      >
-                    </p>
+                      <p v-if="kvBroken" key="broken" class="is-broken">
+                        COMBO 中斷，回到 ×1
+                      </p>
+                      <p v-else key="combo">
+                        COMBO <b>{{ kvCombo }}</b>
+                        <span class="kv-pips"
+                          ><i
+                            v-for="i in 5"
+                            :key="i"
+                            :class="{ 'is-on': kvMult >= 5 || i <= kvCombo % 5 }"
+                          ></i
+                        ></span>
+                        <span
+                          :key="kvMult"
+                          class="kv-mult"
+                          :class="{ 'is-up': kvMult > 1, 'is-max': kvMult >= 5 }"
+                          >×{{ kvMult }}</span
+                        >
+                      </p>
+                    </div>
                   </div>
                 </div>
               </div>
@@ -6950,6 +7113,8 @@
             kvScore: 0,
             kvCombo: 0,
             kvMult: 1,
+            kvBroken: false,
+            kvSumStep: 2,
             kvStats: null,
             kvHistory: [],
             kvRank: -1,
@@ -7076,6 +7241,14 @@
             return (
               (this.kvGame === "over" || this.kvGame === "clear") &&
               !!this.kvStats
+            );
+          },
+          kvSumTotal() {
+            const t = this.kvStats;
+            return (
+              t.score +
+              (this.kvSumStep > 0 ? t.clearBonus : 0) +
+              (this.kvSumStep > 1 ? t.lifeBonus : 0)
             );
           },
           kvBest() {
@@ -7230,6 +7403,8 @@
                   this.kvScore = pos.score;
                   this.kvCombo = pos.combo;
                   this.kvMult = pos.mult;
+                  this.kvBroken = false;
+                  this.popPts(pos);
                 }
                 this.flyCoin(pos, () => {
                   const leg = pos.leg + 1;
@@ -7259,6 +7434,15 @@
                 }, 700);
               },
               onCombo: (n) => {
+                // 連 3 枚以上才提示中斷，免得一直閃
+                if (this.kvCombo >= 3) {
+                  this.kvBroken = true;
+                  clearTimeout(this._brokenTimer);
+                  this._brokenTimer = setTimeout(
+                    () => (this.kvBroken = false),
+                    1200,
+                  );
+                }
                 this.kvCombo = n;
                 this.kvMult = 1;
               },
@@ -7309,6 +7493,28 @@
                 this.$refs.kvStage.getBoundingClientRect().left
               : 0;
             this._kvRunner.act(maxPx);
+          },
+          popPts(pos) {
+            const kv = this.$refs.kv;
+            if (!kv || prefersReducedMotion()) return;
+            const el = document.createElement("span");
+            el.className =
+              "kv-pts" +
+              (pos.mult >= 5 ? " is-max" : pos.mult > 1 ? " is-up" : "");
+            el.textContent = `+${pos.pts}`;
+            kv.appendChild(el);
+            const at = (dy, k) =>
+              `translate(${pos.x + 14}px, ${pos.y + dy}px) scale(${k})`;
+            const end = () => el.remove();
+            el.animate(
+              [
+                { transform: at(0, 0.6), opacity: 1 },
+                { transform: at(-26, 1.1), opacity: 1, offset: 0.25 },
+                { transform: at(-44, 1), opacity: 1, offset: 0.7 },
+                { transform: at(-60, 1), opacity: 0 },
+              ],
+              { duration: 800, easing: "ease-out" },
+            ).finished.then(end, end);
           },
           flyCoin(pos, done) {
             const { kv: kv, yiHop: yiHop } = this.$refs;
@@ -7545,6 +7751,13 @@
             this.relayReset();
             this.kvStats = stats;
             this.kvScore = stats.total;
+            // 通關時依序加上通關獎勵、湯匙獎勵
+            clearTimeout(this._sumTimer);
+            this.kvSumStep = stats.clear ? 0 : 2;
+            const next = () => {
+              if (++this.kvSumStep < 2) this._sumTimer = setTimeout(next, 800);
+            };
+            if (stats.clear) this._sumTimer = setTimeout(next, 1000);
             const KEY = "kv2027-scores";
             let list = this.kvLoadScores();
             const me = {
@@ -7582,6 +7795,8 @@
             this.kvCoins = 0;
             this.kvScore = this.kvCombo = 0;
             this.kvMult = 1;
+            this.kvBroken = false;
+            clearTimeout(this._sumTimer);
             this.kvStats = null;
             this.kvRank = -1;
             this.yiKick();
@@ -7604,6 +7819,8 @@
             this.kvLives = 3;
             this.kvScore = this.kvCombo = 0;
             this.kvMult = 1;
+            this.kvBroken = false;
+            clearTimeout(this._sumTimer);
             this.kvStats = null;
             this.kvRank = -1;
             this.kvCoins = 0;
