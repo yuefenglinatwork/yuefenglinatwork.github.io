@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="version" content="202612280147" />
+    <meta name="version" content="202612291344" />
     <meta name="format-detection" content="telephone=no" />
     <meta name="robots" content="noindex, nofollow" />
     <meta
@@ -24,7 +24,7 @@
     />
     <meta
       property="og:image"
-      content="https://yuefenglinatwork.github.io/20270107/og.png?v=202612280147"
+      content="https://yuefenglinatwork.github.io/20270107/og.png?v=202612291344"
     />
     <meta property="og:image:type" content="image/png" />
     <meta property="og:image:width" content="1200" />
@@ -35,7 +35,7 @@
     <link
       rel="icon"
       type="image/svg+xml"
-      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='45' fill='%23f6cf7a' stroke='%231d1414' stroke-width='8'/%3E%3Ccircle cx='50' cy='50' r='31' fill='none' stroke='%23d9982f' stroke-width='5'/%3E%3Crect x='37' y='37' width='26' height='26' fill='%23a8421c' stroke='%231d1414' stroke-width='6'/%3E%3C/svg%3E"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath transform='rotate(45 50 50)' fill='%238b9099' d='M50-10C65-10 73 5 73 21C73 35 66 45 57 49L59 104A9 9 0 0 1 41 104L43 49C34 45 27 35 27 21C27 5 35-10 50-10Z'/%3E%3C/svg%3E"
     />
     <title>2027 客服處尾牙邀請函</title>
 
@@ -1952,7 +1952,6 @@
         }
       }
 
-      /* 手機橫放：高度不夠，整組縮小 */
       @media (max-height: 500px) {
         .kv-hud,
         .kv-hud.is-result {
@@ -1960,7 +1959,6 @@
         }
       }
 
-      /* 很窄的手機：記分板不要超出畫面 */
       @media (max-width: 359px) {
         .kv-hud {
           gap: 0.5em;
@@ -2032,6 +2030,101 @@
 
       .kv-hud-best.is-new {
         color: #c8191e;
+      }
+
+      .kv-audio-bar {
+        position: absolute;
+        top: 0.7rem;
+        left: 50%;
+        z-index: 20;
+        display: flex;
+        gap: 0.5rem;
+        translate: -50% 0;
+      }
+
+      .kv-sound {
+        position: relative;
+        display: flex;
+        align-items: center;
+        gap: 0.25rem;
+        padding: 0.28rem 0.7rem 0.28rem 0.5rem;
+        border: 2px solid #1d1414;
+        border-radius: 999px;
+        background: #6b0f12;
+        box-shadow: 0 2px 0 #1d1414;
+        color: rgb(255 244 220 / 0.72);
+        font-size: 0.875rem;
+        font-weight: 900;
+        line-height: 1.3;
+        white-space: nowrap;
+        cursor: pointer;
+        touch-action: manipulation;
+        transition: background-color 0.15s ease, transform 0.08s ease;
+      }
+
+      .kv-sound::before {
+        content: "";
+        position: absolute;
+        inset: -0.55rem -0.25rem;
+      }
+
+      .kv-sound[aria-pressed="true"] {
+        background: #f9d57e;
+        color: #1d1414;
+      }
+
+      .kv-sound:active {
+        transform: translateY(2px);
+        box-shadow: none;
+      }
+
+      .kv-sound svg {
+        flex: none;
+        width: 1.25rem;
+        height: 1.25rem;
+        fill: none;
+        stroke: currentColor;
+        stroke-width: 2.2;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+
+      @media (min-width: 640px) {
+        .kv-audio-bar {
+          right: 1rem;
+          left: auto;
+          translate: none;
+        }
+      }
+
+      @media (min-width: 1024px) {
+        .kv-audio-bar {
+          top: 1rem;
+          right: 1.25rem;
+          gap: 0.7rem;
+        }
+
+        .kv-sound {
+          font-size: 1rem;
+        }
+      }
+
+      .kv-sound-box {
+        fill: currentColor;
+      }
+
+      .kv-jump-text {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        pointer-events: none;
+      }
+
+      .kv-jump-text text {
+        fill: currentColor;
+        font-weight: 900;
+        text-anchor: middle;
       }
 
       .kv-best {
@@ -3133,6 +3226,40 @@
           <i></i><i></i><i></i><i></i>
         </div>
 
+        <div v-if="kvPlayable" class="kv-audio-bar">
+          <button
+            type="button"
+            class="kv-sound"
+            :aria-pressed="kvBgm ? 'true' : 'false'"
+            aria-label="音樂"
+            :title="kvBgm ? '關閉音樂' : '開啟音樂'"
+            @click="toggleBgm"
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M9 17.5V6.5l10-2v11" />
+              <circle class="kv-sound-box" cx="6.8" cy="17.8" r="2.3" />
+              <circle class="kv-sound-box" cx="16.8" cy="15.8" r="2.3" />
+              <path v-if="!kvBgm" d="M4.5 4.5l15 15" stroke-width="2.4" />
+            </svg>
+            音樂
+          </button>
+          <button
+            type="button"
+            class="kv-sound"
+            :aria-pressed="kvSound ? 'true' : 'false'"
+            aria-label="音效"
+            :title="kvSound ? '關閉音效' : '開啟音效'"
+            @click="toggleSound"
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path class="kv-sound-box" d="M4 9.5h3.5L12.5 5v14l-5-4.5H4z" />
+              <path v-if="kvSound" d="M15.5 9.2q2 2.8 0 5.6M18 6.7q4 5.3 0 10.6" />
+              <path v-else d="M16 9.5l5 5M21 9.5l-5 5" />
+            </svg>
+            音效
+          </button>
+        </div>
+
         <div
           class="kv-lantern is-left"
           style="--sway: 0s"
@@ -3495,13 +3622,18 @@
                     class="pointer-events-none absolute -inset-1 animate-ping rounded-full border-4 border-gold-300"
                     aria-hidden="true"
                   ></span>
-                  <span class="text-3xl/none font-black lg:text-4xl/none"
-                    >跳</span
-                  >
-                  <span
-                    class="mt-1 font-display text-xs font-bold tracking-[0.2em] text-gold-200"
-                    >JUMP</span
-                  >
+                  <svg class="kv-jump-text" viewBox="0 0 100 100" aria-hidden="true">
+                    <text x="50" y="51" font-size="37">跳</text>
+                    <text
+                      class="font-display text-gold-200"
+                      x="50"
+                      y="73"
+                      font-size="14"
+                      textLength="50"
+                      lengthAdjust="spacingAndGlyphs"
+                      >JUMP</text
+                    >
+                  </svg>
                 </button>
               </div>
             </div>
@@ -4730,7 +4862,6 @@
           const coarse = !!(
             global.matchMedia && matchMedia("(pointer: coarse)").matches
           );
-          // 手機螢幕多為 3 倍像素，解析度太低會糊
           const TIERS = [
             {
               dpr: coarse ? 2.5 : 2,
@@ -5176,6 +5307,14 @@
               catIdx: catIdx,
               setSpoon(v) {
                 spoon.visible = spoonShadow.visible = v;
+              },
+              spoonAt(space) {
+                spoon.updateWorldMatrix(true, false);
+                space.updateWorldMatrix(true, false);
+                const p = space.worldToLocal(
+                  spoon.localToWorld(new THREE.Vector3(0, 0.214, 0)),
+                );
+                return { x: p.x, y: p.y, rot: hop.rotation.z + spoon.rotation.z };
               },
               makeSpoon() {
                 if (!flySpoonMat)
@@ -5938,6 +6077,9 @@
           const LIVES = 3;
           const GHOST_T = 3;
           let ghostT = 0;
+          const GO_T = 0.7;
+          let goT = 0;
+          let cdN = 0;
           let legDone = false;
           let combo = 0;
           let maxCombo = 0;
@@ -6225,14 +6367,56 @@
             jumpsUsed = 0;
             flipP = -1;
           }
+          const PASS_T = 0.8;
+          let pass = null;
+          function throwSpoon(from) {
+            const m = from.makeSpoon();
+            m.scale.multiplyScalar(LS);
+            pass = { obj: m, t: 0, from: from.spoonAt(world) };
+            world.add(m);
+            from.setSpoon(false);
+            stepPass(0);
+          }
+          function stepPass(dt) {
+            if (!pass) return;
+            pass.t += dt / PASS_T;
+            if (pass.t >= 1) {
+              dropPass();
+              lamb.setSpoon(true);
+              emit("onCatch");
+              return;
+            }
+            const k = pass.t;
+            const a = pass.from;
+            const b = lamb.spoonAt(world);
+            const rot = a.rot + (b.rot + TAU - a.rot) * k;
+            const c = 0.214 * pass.obj.scale.y;
+            pass.obj.rotation.z = rot;
+            pass.obj.position.set(
+              a.x + (b.x - a.x) * k + c * Math.sin(rot),
+              a.y + (b.y - a.y) * k + 4 * k * (1 - k) * 1.1 * LS - c * Math.cos(rot),
+              0.5,
+            );
+          }
+          function dropPass() {
+            if (pass) world.remove(pass.obj);
+            pass = null;
+          }
           function nextLeg() {
             haloHold = 1.2;
             if (leg >= LEGS - 1) return finish();
             leg++;
             legCoins = 0;
             legTime = 0;
+            const from = lamb;
             swapCat(order[leg]);
+            if (lamb !== from) {
+              lamb.setSpoon(false);
+              throwSpoon(from);
+            }
             ghostT = GHOST_T;
+            goT = 0;
+            cdN = 0;
             invulnT = 0;
             emit("onLeg", leg);
           }
@@ -6270,9 +6454,11 @@
               return;
             }
             if (!cdSprite) {
-              cdTex = [1, 2, 3].map((n) => {
+              cdTex = ["GO", 1, 2, 3].map((n) => {
                 const c = document.createElement("canvas");
-                c.width = c.height = 160;
+                const w = n === "GO" ? 320 : 160;
+                c.width = w;
+                c.height = 160;
                 const g = c.getContext("2d");
                 g.font = '900 120px "Chiron GoRound TC", sans-serif';
                 g.textAlign = "center";
@@ -6280,15 +6466,15 @@
                 g.lineJoin = "round";
                 g.lineWidth = 22;
                 g.strokeStyle = "#1d1414";
-                g.strokeText(String(n), 80, 88);
+                g.strokeText(String(n), w / 2, 88);
                 g.fillStyle = "#f9d57e";
-                g.fillText(String(n), 80, 88);
+                g.fillText(String(n), w / 2, 88);
                 const t = new THREE.CanvasTexture(c);
                 disposables.push(t);
                 return t;
               });
               const m = new THREE.SpriteMaterial({
-                map: cdTex[2],
+                map: cdTex[3],
                 transparent: true,
                 depthTest: false,
               });
@@ -6298,11 +6484,11 @@
               world.add(cdSprite);
             }
             const n = Math.min(3, Math.ceil(ghostT));
-            const f = n - ghostT;
-            cdSprite.material.map = cdTex[n - 1];
+            const f = n ? n - ghostT : 1 - goT / GO_T;
+            cdSprite.material.map = cdTex[n];
             cdSprite.visible = true;
             const pop = 1 + 0.5 * Math.max(0, 1 - f * 5);
-            cdSprite.scale.set(1.9 * pop, 1.9 * pop, 1);
+            cdSprite.scale.set((n ? 1.9 : 3.8) * pop, 1.9 * pop, 1);
             cdSprite.material.opacity = f > 0.8 ? (1 - f) / 0.2 : 1;
             cdSprite.position.set(lambX, 2.5 * LS + 0.9, 1);
           }
@@ -6325,7 +6511,7 @@
           function finish() {
             game = "clear";
             queuedJumps = [];
-            invulnT = ghostT = 0;
+            invulnT = ghostT = goT = 0;
             updateCountdown(false);
             clearAhead(Wn);
             clearSent = false;
@@ -6429,6 +6615,7 @@
               } else world.remove(p.l.root);
             });
             party = [];
+            dropPass();
             swapCat(order[0]);
             game = "play";
             leg = 0;
@@ -6438,6 +6625,8 @@
             overT = 0;
             invulnT = 0;
             ghostT = GHOST_T;
+            goT = 0;
+            cdN = 0;
             combo = maxCombo = score = coinsTotal = 0;
             legDone = false;
             stumbleT = 0;
@@ -6461,9 +6650,10 @@
             exiting = null;
             flyers.forEach((f) => world.remove(f.obj));
             flyers.length = 0;
+            dropPass();
             game = "";
             legDone = false;
-            ghostT = invulnT = overT = stumbleT = 0;
+            ghostT = goT = invulnT = overT = stumbleT = 0;
             updateCountdown(false);
             speed = SPEED;
             lambY = vy = 0;
@@ -6484,7 +6674,18 @@
               speed = LEG_SPEED[leg] + Math.min(1, legTime / 40) * 0.8;
             } else if (game) speed = Math.max(0, speed - dt * 8);
             invulnT = Math.max(0, invulnT - dt);
-            ghostT = Math.max(0, ghostT - dt);
+            goT = Math.max(0, goT - dt);
+            if (ghostT > 0 && !pass && (ghostT -= dt) <= 0) {
+              ghostT = 0;
+              if (game === "play") {
+                goT = GO_T;
+                emit("onCount", 0);
+              }
+            }
+            if (game === "play" && !pass && ghostT > 0) {
+              const n = Math.ceil(ghostT);
+              if (n !== cdN) emit("onCount", (cdN = n));
+            }
             if (overT > 0 && (overT -= dt) <= 0) emit("onGameOver", stats());
             distRun += speed * dt;
             if (game !== "clear")
@@ -6492,6 +6693,7 @@
             if (game === "clear") updateParty(dt);
             else stepLamb(dt);
             stepExiting(dt);
+            stepPass(dt);
             stepWorld(dt);
           }
           function stepExiting(dt) {
@@ -6645,8 +6847,8 @@
             const hb = haloBoost * haloBoost * (3 - 2 * haloBoost);
             lamb.halo.material.opacity = 0.22 + hb * 0.4;
             lamb.halo.scale.set(6.2 * (1 + hb * 0.9), 5.6 * (1 + hb * 0.9), 1);
-            if (game === "play" && invulnT <= 0) lamb.setSpoon(true);
-            updateCountdown(game === "play" && ghostT > 0);
+            if (game === "play" && invulnT <= 0 && !pass) lamb.setSpoon(true);
+            updateCountdown(game === "play" && !pass && (ghostT > 0 || goT > 0));
             if (legDone && !airborne && game === "play") {
               legDone = false;
               nextLeg();
@@ -6815,7 +7017,6 @@
             if (gSum < 1500) return;
             const avg = gSum / gN;
             gSum = gN = 0;
-            // 手機省電模式固定 30fps（約 33ms），不算跑不動
             const limit = tier < 2 ? (coarse ? 38 : 24) : 50;
             slowRuns = avg > limit ? slowRuns + 1 : 0;
             if (slowRuns < 2) return;
@@ -6928,7 +7129,7 @@
             jump() {
               if (reduced || frozen || game === "over" || game === "clear")
                 return false;
-              return doJump();
+              return doJump() && jumpsUsed;
             },
             endGame() {
               endGame();
@@ -7017,6 +7218,683 @@
       const prefersReducedMotion = () =>
         window.matchMedia &&
         window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+      function loadSwitch(key) {
+        try {
+          return localStorage.getItem(key) === "1";
+        } catch (e) {
+          return false;
+        }
+      }
+      function saveSwitch(key, on) {
+        try {
+          localStorage.setItem(key, on ? "1" : "0");
+        } catch (e) {}
+      }
+
+      function createAudioEngine() {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (!AC) return null;
+
+        const NOTE = {
+          G2: 98.0, Ab2: 103.83, A2: 110.0, Bb2: 116.54, B2: 123.47,
+          C3: 130.81, D3: 146.83, Eb3: 155.56, E3: 164.81, F3: 174.61, Fs3: 185.0, G3: 196.0, Gs3: 207.65, Ab3: 207.65, A3: 220.0, Bb3: 233.08, B3: 246.94,
+          C4: 261.63, D4: 293.66, Eb4: 311.13, E4: 329.63, F4: 349.23, Fs4: 369.99, G4: 392.0, Gs4: 415.3, Ab4: 415.3, A4: 440.0, Bb4: 466.16, B4: 493.88,
+          C5: 523.25, D5: 587.33, Eb5: 622.25, E5: 659.25, F5: 698.46, Fs5: 739.99, G5: 783.99, Gs5: 830.61, Ab5: 830.61, A5: 880.0, Bb5: 932.33, B5: 987.77,
+          C6: 1046.5, D6: 1174.66, E6: 1318.51, F6: 1396.91, G6: 1567.98, A6: 1760.0,
+        };
+        const PENTA_SEMI = [0, 2, 4, 7, 9];
+        const penta = (k, base = NOTE.C5) =>
+          base *
+          2 **
+            ((PENTA_SEMI[((k % 5) + 5) % 5] + 12 * Math.floor(k / 5)) / 12);
+
+        let ac = null;
+        let master = null;
+        let sfxBus = null;
+        let bgmBus = null;
+        let bgmDuck = null;
+        let noiseBuf = null;
+
+        function ensure() {
+          if (!ac) {
+            ac = new AC();
+            const comp = ac.createDynamicsCompressor();
+            comp.threshold.value = -14;
+            comp.knee.value = 16;
+            comp.ratio.value = 3.5;
+            comp.attack.value = 0.004;
+            comp.release.value = 0.12;
+
+            master = ac.createGain();
+            master.gain.value = 0.9;
+            master.connect(comp).connect(ac.destination);
+
+            sfxBus = ac.createGain();
+            sfxBus.gain.value = 0.56;
+            sfxBus.connect(master);
+
+            bgmDuck = ac.createGain();
+            bgmDuck.gain.value = 1;
+            bgmBus = ac.createGain();
+            bgmBus.gain.value = 0.0001;
+            bgmBus.connect(bgmDuck).connect(master);
+
+            const nLen = Math.floor(ac.sampleRate * 1.5);
+            noiseBuf = ac.createBuffer(1, nLen, ac.sampleRate);
+            const nd = noiseBuf.getChannelData(0);
+            for (let i = 0; i < nLen; i++) nd[i] = Math.random() * 2 - 1;
+          }
+          if (ac.state === "suspended") ac.resume().catch(() => {});
+          return ac;
+        }
+
+        function env(at, dur, vol, dest, atk = 0.004) {
+          const g = ac.createGain();
+          g.gain.setValueAtTime(0.0001, at);
+          g.gain.linearRampToValueAtTime(vol, at + atk);
+          g.gain.exponentialRampToValueAtTime(0.0001, at + Math.max(atk + 0.01, dur));
+          g.connect(dest);
+          return g;
+        }
+
+        function pulse(freq, at, dur, vol, dest, cutoff = 3200, toFreq = 0) {
+          const lp = ac.createBiquadFilter();
+          lp.type = "lowpass";
+          lp.frequency.value = cutoff;
+
+          const g = ac.createGain();
+          g.gain.setValueAtTime(0.0001, at);
+          g.gain.linearRampToValueAtTime(vol, at + 0.004);
+          g.gain.setValueAtTime(vol * 0.88, at + Math.max(0.01, dur * 0.72));
+          g.gain.exponentialRampToValueAtTime(0.0001, at + dur);
+          lp.connect(g).connect(dest);
+
+          const o = ac.createOscillator();
+          o.type = "square";
+          o.frequency.setValueAtTime(freq, at);
+          if (toFreq) o.frequency.exponentialRampToValueAtTime(toFreq, at + dur);
+          o.connect(lp);
+          o.start(at);
+          o.stop(at + dur + 0.02);
+        }
+
+        function triBass(freq, at, dur, vol, dest) {
+          const g = env(at, dur, vol, dest, 0.004);
+          const o = ac.createOscillator();
+          o.type = "triangle";
+          o.frequency.setValueAtTime(freq, at);
+          o.connect(g);
+          o.start(at);
+          o.stop(at + dur + 0.02);
+        }
+
+        function chime(freq, at, dur, vol, dest) {
+          const g = env(at, dur, vol, dest, 0.003);
+          const o = ac.createOscillator();
+          o.type = "triangle";
+          o.frequency.setValueAtTime(freq, at);
+          o.connect(g);
+          o.start(at);
+          o.stop(at + dur + 0.02);
+        }
+
+        function hat(at, vol, dest, dur = 0.032) {
+          const src = ac.createBufferSource();
+          src.buffer = noiseBuf;
+          const hp = ac.createBiquadFilter();
+          hp.type = "highpass";
+          hp.frequency.value = 6500;
+          src.connect(hp).connect(env(at, dur, vol, dest, 0.002));
+          src.start(at, Math.random() * 1.2, dur + 0.01);
+        }
+
+        function kick(at, vol, dest) {
+          const o = ac.createOscillator();
+          o.type = "sine";
+          o.frequency.setValueAtTime(160, at);
+          o.frequency.exponentialRampToValueAtTime(58, at + 0.075);
+          o.connect(env(at, 0.1, vol, dest, 0.002));
+          o.start(at);
+          o.stop(at + 0.12);
+        }
+
+        function snap(at, vol, dest) {
+          const src = ac.createBufferSource();
+          src.buffer = noiseBuf;
+          const bp = ac.createBiquadFilter();
+          bp.type = "bandpass";
+          bp.frequency.value = 2600;
+          bp.Q.value = 1.4;
+          src.connect(bp).connect(env(at, 0.055, vol, dest, 0.002));
+          src.start(at, Math.random() * 1.2, 0.07);
+        }
+
+        function wood(at, vol, dest, pitch = 880) {
+          const o = ac.createOscillator();
+          o.type = "triangle";
+          o.frequency.setValueAtTime(pitch, at);
+          o.frequency.exponentialRampToValueAtTime(pitch * 0.92, at + 0.045);
+          o.connect(env(at, 0.05, vol, dest, 0.002));
+          o.start(at);
+          o.stop(at + 0.06);
+        }
+
+        function cym(at, vol, dest, dur = 0.13) {
+          const src = ac.createBufferSource();
+          src.buffer = noiseBuf;
+          const hp = ac.createBiquadFilter();
+          hp.type = "highpass";
+          hp.frequency.value = 4600;
+          src.connect(hp).connect(env(at, dur, vol, dest, 0.003));
+          src.start(at, Math.random() * 1.1, dur + 0.02);
+        }
+
+        function gong8(at, vol, dest) {
+          [220, 311, 440, 622].forEach((f, i) => {
+            const o = ac.createOscillator();
+            o.type = i % 2 ? "triangle" : "square";
+            o.frequency.setValueAtTime(f, at);
+            const lp = ac.createBiquadFilter();
+            lp.type = "lowpass";
+            lp.frequency.value = 2600;
+            o.connect(lp).connect(env(at, 0.36 - i * 0.05, vol / (1 + i * 0.7), dest, 0.004));
+            o.start(at);
+            o.stop(at + 0.4);
+          });
+          cym(at, vol * 0.85, dest, 0.22);
+        }
+
+        function stab(notes, at, dur, vol, dest) {
+          notes.forEach((f) => pulse(f, at, dur, vol, dest, 2200));
+        }
+
+        function duckBgm(to = 0.68, hold = 0.35, release = 0.3) {
+          if (!ac || !bgmDuck) return;
+          const now = ac.currentTime;
+          bgmDuck.gain.cancelScheduledValues(now);
+          bgmDuck.gain.setValueAtTime(Math.max(0.05, bgmDuck.gain.value), now);
+          bgmDuck.gain.linearRampToValueAtTime(to, now + 0.03);
+          bgmDuck.gain.setValueAtTime(to, now + hold);
+          bgmDuck.gain.linearRampToValueAtTime(1, now + hold + release);
+        }
+
+        function playSfx(name, n = 0) {
+          const ctx = ensure();
+          if (!ctx) return;
+          const t0 = ctx.currentTime + 0.005;
+
+          if (name === "coin") {
+            const shift = Math.min(7, Math.floor(Math.max(0, n - 1) / 3));
+            const f1 = NOTE.A5 * 2 ** (shift / 24);
+            const f2 = NOTE.E6 * 2 ** (shift / 24);
+            pulse(f1, t0, 0.07, 0.17, sfxBus, 3800);
+            pulse(f2, t0 + 0.062, 0.26, 0.19, sfxBus, 4200);
+            if (n >= 5 && n <= 20 && n % 5 === 0) {
+              [NOTE.C5, NOTE.E5, NOTE.G5, NOTE.C6, NOTE.E6].forEach((f, i) =>
+                pulse(f, t0 + 0.085 + i * 0.05, 0.11, 0.15, sfxBus, 4000),
+              );
+            }
+          } else if (name === "jump") {
+            if (n > 1) {
+              pulse(380, t0, 0.08, 0.16, sfxBus, 3200, 760);
+              pulse(560, t0 + 0.055, 0.11, 0.17, sfxBus, 3800, 1120);
+            } else {
+              pulse(250, t0, 0.15, 0.18, sfxBus, 2800, 660);
+            }
+          } else if (name === "hit") {
+            [NOTE.G4, NOTE.E4, NOTE.C4, NOTE.G3].forEach((f, i) =>
+              pulse(f, t0 + i * 0.045, 0.06, 0.18, sfxBus, 2000, f * 0.85),
+            );
+            chime(2400, t0 + 0.04, 0.14, 0.15, sfxBus);
+            chime(1980, t0 + 0.12, 0.12, 0.1, sfxBus);
+          } else if (name === "miss") {
+            pulse(NOTE.E4, t0, 0.08, 0.13, sfxBus, 2200);
+            pulse(NOTE.C4, t0 + 0.08, 0.16, 0.13, sfxBus, 1800);
+          } else if (name === "throw") {
+            duckBgm(0.5, 0.65, 0.3);
+            [NOTE.C5, NOTE.E5, NOTE.G5, NOTE.E5, NOTE.G5, NOTE.C6].forEach((f, i) =>
+              pulse(f, t0 + i * 0.075, 0.07, 0.14, sfxBus, 3200, f * 1.12),
+            );
+          } else if (name === "catch") {
+            duckBgm(0.5, 0.45, 0.3);
+            [NOTE.C5, NOTE.E5, NOTE.G5, NOTE.C6, NOTE.E6].forEach((f, i) =>
+              pulse(f, t0 + i * 0.045, i === 4 ? 0.28 : 0.07, 0.17, sfxBus, 4000),
+            );
+          } else if (name === "count") {
+            if (n > 0) {
+              duckBgm(0.55, 0.18, 0.2);
+              pulse(NOTE.G4, t0, 0.14, 0.19, sfxBus, 2800);
+              triBass(NOTE.G3, t0, 0.14, 0.18, sfxBus);
+            } else {
+              duckBgm(0.45, 0.4, 0.3);
+              pulse(NOTE.G5, t0, 0.42, 0.21, sfxBus, 4200);
+              pulse(NOTE.C5, t0, 0.38, 0.13, sfxBus, 3000);
+              pulse(NOTE.E5, t0, 0.38, 0.13, sfxBus, 3200);
+            }
+          } else if (name === "add") {
+            pulse(NOTE.C6, t0, 0.07, 0.16, sfxBus, 3800);
+            pulse(NOTE.G6, t0 + 0.065, 0.22, 0.18, sfxBus, 4400);
+          } else if (name === "clear") {
+            duckBgm(0.15, 2.0, 0.45);
+            const notes = [
+              [NOTE.C5, 0.0, 0.09],
+              [NOTE.E5, 0.09, 0.09],
+              [NOTE.G5, 0.18, 0.09],
+              [NOTE.C6, 0.27, 0.18],
+              [NOTE.A5, 0.48, 0.1],
+              [NOTE.B5, 0.59, 0.1],
+              [NOTE.C6, 0.7, 0.26],
+              [NOTE.G5, 0.98, 0.14],
+              [NOTE.Ab5, 1.15, 0.16],
+              [NOTE.Bb5, 1.33, 0.16],
+              [NOTE.C6, 1.51, 0.56],
+            ];
+            notes.forEach(([f, at, d], i) => {
+              const last = i === notes.length - 1;
+              pulse(f, t0 + at, d, last ? 0.21 : 0.17, sfxBus, 4200);
+              if (i >= 8) {
+                const bassF = [NOTE.Ab3, NOTE.Bb3, NOTE.C4][i - 8];
+                triBass(bassF, t0 + at, d, 0.26, sfxBus);
+                if (last) {
+                  pulse(NOTE.E5, t0 + at, 0.56, 0.13, sfxBus, 3200);
+                  pulse(NOTE.G5, t0 + at, 0.56, 0.13, sfxBus, 3400);
+                }
+              }
+            });
+          } else if (name === "over") {
+            const notes = [
+              [NOTE.G5, 0.0, 0.14],
+              [NOTE.E5, 0.16, 0.14],
+              [NOTE.D5, 0.32, 0.18],
+              [NOTE.C5, 0.54, 0.14],
+              [NOTE.B4, 0.7, 0.14],
+              [NOTE.A4, 0.86, 0.16],
+              [NOTE.Ab4, 1.06, 0.18],
+              [NOTE.G4, 1.26, 0.18],
+              [NOTE.C4, 1.46, 0.44],
+            ];
+            notes.forEach(([f, at, d]) => {
+              pulse(f, t0 + at, d, 0.16, sfxBus, 2400);
+              triBass(f * 0.5, t0 + at, d, 0.16, sfxBus);
+            });
+          } else if (name === "lantern") {
+            pulse(n ? NOTE.E5 : NOTE.C5, t0, 0.07, 0.15, sfxBus, 3200);
+            pulse(n ? NOTE.A5 : NOTE.G5, t0 + 0.065, 0.2, 0.16, sfxBus, 3800);
+          } else if (name === "hop") {
+            const f = [NOTE.C5, NOTE.D5, NOTE.E5, NOTE.G5][n % 4] || NOTE.C5;
+            pulse(f, t0, 0.11, 0.16, sfxBus, 3200, f * 1.04);
+            triBass(f * 0.5, t0, 0.12, 0.14, sfxBus);
+          } else if (name === "rich") {
+            duckBgm(0.42, 0.7, 0.35);
+            [NOTE.C5, NOTE.E5, NOTE.G5, NOTE.C6, NOTE.E6, NOTE.G6].forEach((f, i) =>
+              pulse(f, t0 + i * 0.06, i === 5 ? 0.32 : 0.09, 0.17, sfxBus, 4200),
+            );
+          } else if (name === "splash") {
+            [NOTE.G4, NOTE.E4, NOTE.C4].forEach((f, i) =>
+              pulse(f, t0 + i * 0.065, 0.075, 0.15, sfxBus, 2400, f * 0.72),
+            );
+          } else if (name === "uiOn") {
+            [NOTE.C5, NOTE.E5, NOTE.G5, NOTE.C6].forEach((f, i) =>
+              pulse(f, t0 + i * 0.055, i === 3 ? 0.22 : 0.07, 0.16, sfxBus, 3800),
+            );
+          }
+        }
+
+        const N = NOTE;
+
+        const GXGX_MEL = [
+          N.A4, N.B4, N.C5, N.D5, N.F5, null, N.E5, null,
+          N.E5, N.A5, N.A5, N.E5, N.E5, null, N.D5, null,
+          N.D5, N.F5, N.E5, N.D5, N.D5, null, N.C5, null,
+          N.C5, N.B4, N.A4, N.Gs4, N.A4, null, N.A4, null,
+          N.D5, N.E5, N.C5, N.E5, N.B4, N.E5, N.A4, N.E5,
+          N.D5, N.E5, N.C5, N.E5, N.B4, N.E5, N.A4, null,
+          N.D5, N.E5, N.C5, N.E5, N.B4, N.E5, N.A4, N.E5,
+          N.D5, N.E5, N.C5, N.E5, N.B4, N.E5, N.A4, null,
+        ];
+        const GXGX_BASS = [
+          N.A2, null, N.E3, null, N.A2, null, N.E3, null,
+          N.A2, null, N.E3, null, N.D3, null, N.A3, null,
+          N.D3, null, N.A3, null, N.A2, null, N.E3, null,
+          N.A2, null, N.E3, null, N.A2, null, N.E3, null,
+          N.D3, null, N.C3, null, N.B2, null, N.A2, null,
+          N.D3, null, N.C3, null, N.B2, null, N.A2, N.E3,
+          N.D3, null, N.C3, null, N.B2, null, N.A2, null,
+          N.D3, null, N.C3, null, N.B2, null, N.A2, null,
+        ];
+
+        const GXGX_STABS = [
+          [N.C4, N.E4],
+          [N.D4, N.F4],
+          [N.D4, N.F4],
+          [N.B3, N.E4],
+          [N.D4, N.F4],
+          [N.C4, N.E4],
+          [N.D4, N.F4],
+          [N.C4, N.E4],
+        ];
+
+        const LOBBY = {
+          bpm: 128,
+          len: 64,
+          vol: 0.62,
+          mel: GXGX_MEL,
+          bass: GXGX_BASS,
+          stabs: GXGX_STABS,
+        };
+
+        const PLAY = {
+          len: 128,
+          vol: 0.68,
+          bpmByLeg: [144, 152, 160, 170],
+          mel: [
+            ...GXGX_MEL,
+            N.E5, N.E5, N.A5, null, N.G5, N.E5, N.C5, N.E5,
+            N.F5, null, N.D5, N.A4, N.D5, N.E5, N.F5, null,
+            N.E5, N.Gs5, N.B5, N.E5, N.D5, N.C5, N.B4, N.D5,
+            N.C5, null, N.D5, null, N.E5, null, N.A5, null,
+            N.D5, N.E5, N.C5, N.E5, N.B4, N.E5, N.A4, N.E5,
+            N.D5, N.E5, N.C5, N.E5, N.B4, N.E5, N.A4, null,
+            N.D5, N.E5, N.C5, N.E5, N.B4, N.E5, N.A4, N.E5,
+            N.D5, N.E5, N.C5, N.E5, N.B4, N.E5, N.A4, null,
+          ],
+          bass: [
+            ...GXGX_BASS,
+            N.A2, null, N.E3, N.A3, N.A2, null, N.E3, null,
+            N.D3, null, N.A3, N.F3, N.D3, null, N.A3, null,
+            N.E3, null, N.B2, N.E3, N.Gs3, null, N.E3, null,
+            N.A2, null, N.B2, null, N.E3, null, N.E3, N.Gs3,
+            N.D3, null, N.C3, null, N.B2, null, N.A2, N.E3,
+            N.D3, null, N.C3, null, N.B2, null, N.A2, N.E3,
+            N.D3, null, N.C3, null, N.B2, null, N.A2, N.E3,
+            N.D3, null, N.C3, null, N.B2, null, N.A2, null,
+          ],
+          stabs: [
+            ...GXGX_STABS,
+            [N.C4, N.E4],
+            [N.D4, N.F4],
+            [N.B3, N.E4],
+            [N.C4, N.E4],
+            [N.D4, N.F4],
+            [N.C4, N.E4],
+            [N.D4, N.F4],
+            [N.C4, N.E4],
+          ],
+        };
+
+        const CLEAR = {
+          bpm: 148,
+          len: 64,
+          vol: 0.66,
+          mel: [
+            ...GXGX_MEL.slice(32),
+            ...GXGX_MEL.slice(0, 32),
+          ],
+          bass: [
+            ...GXGX_BASS.slice(32),
+            ...GXGX_BASS.slice(0, 32),
+          ],
+          stabs: [
+            ...GXGX_STABS.slice(4),
+            ...GXGX_STABS.slice(0, 4),
+          ],
+        };
+
+        let bgmOn = false;
+        let bgmMode = "lobby";
+        let bgmLeg = 1;
+        let timer = 0;
+        let delayTimer = 0;
+        let step = 0;
+        let nextTime = 0;
+
+        function currentBpm() {
+          if (bgmMode === "play") {
+            return PLAY.bpmByLeg[Math.max(0, Math.min(3, bgmLeg - 1))];
+          }
+          return bgmMode === "clear" ? CLEAR.bpm : LOBBY.bpm;
+        }
+
+        function scheduleStep(s, at, stepDur) {
+          const bar = Math.floor(s / 8);
+          const beat = s % 8;
+
+          if (bgmMode === "lobby") {
+            const m = LOBBY.mel[s];
+            const b = LOBBY.bass[s];
+            const isChorus = bar >= 4;
+            const fillBar = bar === 3 || bar === 7;
+            if (m) {
+              const dur = LOBBY.mel[(s + 1) % LOBBY.len] ? stepDur * 0.86 : stepDur * 1.65;
+              pulse(m, at, dur, 0.2, bgmBus, 3300);
+              if (isChorus && beat % 2 === 0) {
+                chime(m * 2, at, dur * 0.9, 0.1, bgmBus);
+              }
+            }
+            if (b) triBass(b, at, stepDur * 1.25, 0.28, bgmBus);
+            if (beat === 2 || beat === 6) {
+              stab(LOBBY.stabs[bar % LOBBY.stabs.length], at, stepDur * 0.55, 0.08, bgmBus);
+              snap(at, 0.13, bgmBus);
+              wood(at, 0.14, bgmBus, beat === 2 ? 860 : 1040);
+            }
+            if (beat === 0 || beat === 4) kick(at, 0.22, bgmBus);
+            if (isChorus && beat === 3) kick(at, 0.13, bgmBus);
+            if (beat % 2 === 1) hat(at, 0.06, bgmBus, 0.025);
+            if (beat === 0 && (bar === 0 || bar === 4)) gong8(at, 0.12, bgmBus);
+            if (fillBar) {
+              if (beat === 4 || beat === 5) kick(at, 0.22, bgmBus);
+              if (beat === 6) cym(at, 0.2, bgmBus, 0.16);
+              if (beat === 7) cym(at, 0.15, bgmBus, 0.12);
+            } else if (isChorus && beat === 0) {
+              cym(at, 0.14, bgmBus, 0.13);
+            }
+            return;
+          }
+
+          if (bgmMode === "play") {
+            const m = PLAY.mel[s];
+            const b = PLAY.bass[s];
+            const leg = bgmLeg;
+            const isChorus = (bar >= 4 && bar <= 7) || bar >= 12;
+            const fillBar = bar % 4 === 3;
+
+            if (m) {
+              const nextEmpty = !PLAY.mel[(s + 1) % PLAY.len];
+              const dur = nextEmpty ? stepDur * 1.65 : stepDur * 0.85;
+              pulse(m, at, dur, 0.22, bgmBus, 3600);
+              if (isChorus || (leg >= 3 && beat % 2 === 0)) {
+                chime(m * 2 > 2600 ? m : m * 2, at, dur * 0.9, isChorus ? 0.11 : 0.085, bgmBus);
+              }
+            }
+            if (b) triBass(b, at, stepDur * 1.2, 0.3, bgmBus);
+            if (beat === 2 || beat === 6) {
+              stab(PLAY.stabs[bar % PLAY.stabs.length], at, stepDur * 0.55, leg >= 2 ? 0.095 : 0.08, bgmBus);
+              snap(at, 0.16, bgmBus);
+              wood(at, 0.16, bgmBus, beat === 2 ? 880 : 1080);
+            }
+            if (leg >= 3 && (beat === 1 || beat === 5)) {
+              const cf = PLAY.stabs[bar % PLAY.stabs.length][1];
+              chime(cf * 2, at, stepDur * 0.6, 0.06, bgmBus);
+            }
+
+            if (beat === 0 || beat === 4) kick(at, 0.25, bgmBus);
+            if (beat === 3 && (isChorus || leg >= 2)) kick(at, 0.16, bgmBus);
+            if (beat % 2 === 1) hat(at, leg >= 3 ? 0.08 : 0.065, bgmBus, 0.025);
+            if (beat === 0 && (bar === 0 || bar === 4 || bar === 8 || bar === 12)) {
+              gong8(at, 0.14, bgmBus);
+            } else if (isChorus && beat === 0) {
+              cym(at, 0.16, bgmBus, 0.14);
+            }
+            if (fillBar) {
+              if (beat === 4 || beat === 5) kick(at, 0.25, bgmBus);
+              if (beat === 6) {
+                snap(at, 0.18, bgmBus);
+                cym(at, 0.22, bgmBus, 0.16);
+              }
+              if (beat === 7) {
+                kick(at, 0.18, bgmBus);
+                cym(at, 0.16, bgmBus, 0.13);
+              }
+            }
+            if (leg >= 4 && (beat === 1 || beat === 7)) kick(at, 0.15, bgmBus);
+            return;
+          }
+
+          if (bgmMode === "clear") {
+            const m = CLEAR.mel[s];
+            const b = CLEAR.bass[s];
+            const isChorus = bar < 4;
+            const fillBar = bar === 3 || bar === 7;
+            if (m) {
+              const dur = CLEAR.mel[(s + 1) % CLEAR.len] ? stepDur * 0.85 : stepDur * 1.65;
+              pulse(m, at, dur, 0.21, bgmBus, 3600);
+              if (isChorus || beat % 2 === 0) {
+                chime(m * 2 > 2600 ? m : m * 2, at, dur * 0.9, 0.11, bgmBus);
+              }
+            }
+            if (b) triBass(b, at, stepDur * 1.25, 0.28, bgmBus);
+            if (beat === 2 || beat === 6) {
+              stab(CLEAR.stabs[bar % CLEAR.stabs.length], at, stepDur * 0.55, 0.09, bgmBus);
+              snap(at, 0.15, bgmBus);
+              wood(at, 0.15, bgmBus, beat === 2 ? 880 : 1080);
+            }
+            if (beat === 0 || beat === 4) kick(at, 0.23, bgmBus);
+            if (beat === 3) kick(at, 0.14, bgmBus);
+            if (beat % 2 === 1) hat(at, 0.065, bgmBus, 0.025);
+            if (beat === 0 && (bar === 0 || bar === 4)) gong8(at, 0.14, bgmBus);
+            else if (isChorus && beat === 0) cym(at, 0.15, bgmBus, 0.14);
+            if (fillBar) {
+              if (beat === 4 || beat === 5) kick(at, 0.23, bgmBus);
+              if (beat === 6) cym(at, 0.22, bgmBus, 0.16);
+              if (beat === 7) cym(at, 0.15, bgmBus, 0.12);
+            }
+          }
+        }
+
+        function pump() {
+          if (!ac || !bgmOn || bgmMode === "off" || document.hidden) return;
+          if (ac.state !== "running") return;
+          if (nextTime < ac.currentTime - 0.05) {
+            nextTime = ac.currentTime + 0.03;
+          }
+          const lookAhead = 0.13;
+          const trackLen =
+            bgmMode === "play" ? PLAY.len : bgmMode === "clear" ? CLEAR.len : LOBBY.len;
+          while (nextTime < ac.currentTime + lookAhead) {
+            const stepDur = 60 / currentBpm() / 2;
+            scheduleStep(step % trackLen, nextTime, stepDur);
+            step = (step + 1) % trackLen;
+            nextTime += stepDur;
+          }
+        }
+
+        function startScheduler() {
+          if (timer) return;
+          const ctx = ensure();
+          if (!ctx) return;
+          nextTime = ctx.currentTime + 0.05;
+          const vol =
+            bgmMode === "play" ? PLAY.vol : bgmMode === "clear" ? CLEAR.vol : LOBBY.vol;
+          bgmBus.gain.cancelScheduledValues(ctx.currentTime);
+          bgmBus.gain.setValueAtTime(Math.max(0.0001, bgmBus.gain.value), ctx.currentTime);
+          bgmBus.gain.linearRampToValueAtTime(vol, ctx.currentTime + 0.32);
+          timer = setInterval(pump, 25);
+          pump();
+        }
+
+        function stopScheduler(fade = 0.22) {
+          clearTimeout(delayTimer);
+          delayTimer = 0;
+          if (timer) {
+            clearInterval(timer);
+            timer = 0;
+          }
+          if (ac && bgmBus) {
+            const now = ac.currentTime;
+            bgmBus.gain.cancelScheduledValues(now);
+            bgmBus.gain.setValueAtTime(Math.max(0.0001, bgmBus.gain.value), now);
+            bgmBus.gain.linearRampToValueAtTime(0.0001, now + fade);
+          }
+        }
+
+        function setBgmEnabled(on) {
+          bgmOn = !!on;
+          if (!bgmOn) {
+            stopScheduler(0.18);
+            return;
+          }
+          ensure();
+          if (bgmMode !== "off" && !document.hidden) {
+            startScheduler();
+          }
+        }
+
+        function setBgmState(mode, leg = 1) {
+          const prevMode = bgmMode;
+          bgmMode = mode;
+          bgmLeg = Math.max(1, Math.min(4, leg || 1));
+
+          if (!bgmOn) return;
+          if (mode === "off") {
+            stopScheduler(0.24);
+            return;
+          }
+          if (prevMode === "play" && mode === "play" && timer) return;
+
+          stopScheduler(0.16);
+          step = 0;
+          if (document.hidden) return;
+          if (mode === "clear") {
+            delayTimer = setTimeout(() => {
+              if (bgmOn && bgmMode === "clear" && !document.hidden) startScheduler();
+            }, 2050);
+          } else {
+            startScheduler();
+          }
+        }
+
+        function setHidden(hidden) {
+          if (!ac) return;
+          if (hidden) {
+            stopScheduler(0.12);
+            if (ac.state === "running") ac.suspend().catch(() => {});
+          } else {
+            if (bgmOn && bgmMode !== "off") {
+              ac.resume().then(() => {
+                if (bgmOn && bgmMode !== "off" && !document.hidden) startScheduler();
+              }).catch(() => {});
+            }
+          }
+        }
+
+        function ready() {
+          return !!ac && ac.state === "running" && !!timer;
+        }
+
+        function unlock() {
+          if (!bgmOn || bgmMode === "off" || document.hidden) return;
+          const ctx = ensure();
+          if (!ctx) return;
+          if (!timer) startScheduler();
+        }
+
+        function destroy() {
+          stopScheduler(0.05);
+          if (ac && ac.close) ac.close().catch(() => {});
+          ac = null;
+        }
+
+        return {
+          playSfx,
+          setBgmEnabled,
+          setBgmState,
+          setHidden,
+          ready,
+          unlock,
+          destroy,
+        };
+      }
 
       const KV_DISHES = [
         {
@@ -7115,6 +7993,8 @@
             kvMult: 1,
             kvBroken: false,
             kvSumStep: 2,
+            kvSound: loadSwitch("kv2027-sound"),
+            kvBgm: loadSwitch("kv2027-bgm"),
             kvStats: null,
             kvHistory: [],
             kvRank: -1,
@@ -7297,6 +8177,7 @@
             this.$nextTick(() => this.placeSun());
           },
           kvGame(v) {
+            this.syncBgm();
             if (v !== "over" && v !== "clear") return;
             if (document.activeElement !== this.$refs.kvJumpBtn) return;
             this.$nextTick(
@@ -7307,10 +8188,14 @@
                 }),
             );
           },
+          kvLeg() {
+            this.syncBgm();
+          },
           kvRich(v) {
             this._kvRunner && this._kvRunner.feast(v);
             if (!v) return;
             this._richAt = performance.now();
+            if (this.kvGame !== "clear") this.sfx("rich");
             this.placeSun();
             [...this.$refs.kvTitle.querySelectorAll(".theme-ch")]
               .slice(0, 3)
@@ -7405,6 +8290,12 @@
                   this.kvMult = pos.mult;
                   this.kvBroken = false;
                   this.popPts(pos);
+                  this.sfx("coin", pos.combo);
+                } else if (
+                  !pos.game &&
+                  performance.now() - (this._lastUserJump || -1e4) < 2500
+                ) {
+                  this.sfx("coin", Math.min(10, this.kvCoins + 1));
                 }
                 this.flyCoin(pos, () => {
                   const leg = pos.leg + 1;
@@ -7426,6 +8317,7 @@
               onLeg: (leg) => {
                 const id = this._gameId;
                 this.relayFlip();
+                this.sfx("throw");
                 setTimeout(() => {
                   if (id !== this._gameId || this.kvLeg > leg) return;
                   this.kvLeg = leg + 1;
@@ -7434,8 +8326,8 @@
                 }, 700);
               },
               onCombo: (n) => {
-                // 連 3 枚以上才提示中斷，免得一直閃
                 if (this.kvCombo >= 3) {
+                  this.sfx("miss");
                   this.kvBroken = true;
                   clearTimeout(this._brokenTimer);
                   this._brokenTimer = setTimeout(
@@ -7446,7 +8338,12 @@
                 this.kvCombo = n;
                 this.kvMult = 1;
               },
-              onLife: (n) => (this.kvLives = n),
+              onLife: (n) => {
+                this.kvLives = n;
+                this.sfx("hit");
+              },
+              onCount: (n) => this.sfx("count", n),
+              onCatch: () => this.sfx("catch"),
               onGameOver: (s) => this.kvEnd("over", s),
               onClear: (s) => {
                 this.kvEnd("clear", s);
@@ -7457,7 +8354,6 @@
             this._kvKey = (e) => {
               if (!this.kvPlayable || e.repeat) return;
               if (e.code !== "Space" && e.code !== "ArrowUp") return;
-              // ↑ 是捲動鍵，只在遊戲中當跳躍，不拿來開始遊戲
               if (e.code === "ArrowUp" && !this.kvGame) return;
               const tag = (e.target && e.target.tagName) || "";
               if (/^(INPUT|TEXTAREA|SELECT|BUTTON|A)$/.test(tag)) return;
@@ -7493,6 +8389,46 @@
                 this.$refs.kvStage.getBoundingClientRect().left
               : 0;
             this._kvRunner.act(maxPx);
+          },
+          audio() {
+            if (!this._audio) this._audio = createAudioEngine();
+            return this._audio;
+          },
+          bgmModeNow() {
+            if (this.kvGame === "play") return "play";
+            if (this.kvGame === "clear") return "clear";
+            if (this.kvGame === "over") return "off";
+            return "lobby";
+          },
+          syncBgm() {
+            const eng = this._audio;
+            if (!eng) return;
+            eng.setBgmState(this.bgmModeNow(), this.kvLeg);
+          },
+          sfx(name, n) {
+            if (!this.kvSound) return;
+            try {
+              const eng = this.audio();
+              if (eng) eng.playSfx(name, n);
+            } catch (e) {}
+          },
+          toggleBgm(e) {
+            this.kvBgm = !this.kvBgm;
+            saveSwitch("kv2027-bgm", this.kvBgm);
+            try {
+              const eng = this.audio();
+              if (eng) {
+                eng.setBgmState(this.bgmModeNow(), this.kvLeg);
+                eng.setBgmEnabled(this.kvBgm);
+              }
+            } catch (err) {}
+            if (e && e.detail) e.currentTarget.blur();
+          },
+          toggleSound(e) {
+            this.kvSound = !this.kvSound;
+            saveSwitch("kv2027-sound", this.kvSound);
+            if (this.kvSound) this.sfx("uiOn");
+            if (e && e.detail) e.currentTarget.blur();
           },
           popPts(pos) {
             const kv = this.$refs.kv;
@@ -7554,6 +8490,11 @@
           },
           hopChar(e, delay = 0) {
             const el = e.currentTarget || e;
+            if (e && e.currentTarget && !delay && this.$refs.kvTitle) {
+              const list = [...this.$refs.kvTitle.querySelectorAll(".theme-ch")];
+              const idx = Math.max(0, list.indexOf(el));
+              this.sfx("hop", idx);
+            }
             if (prefersReducedMotion()) return;
             el.animate(
               [
@@ -7585,7 +8526,6 @@
               },
             );
           },
-          // 換貓交棒：標題短暫翻成「羊羊得億」，下一隻貓開跑前翻回來
           relayFlip() {
             this.relayReset();
             this.kvRelay = true;
@@ -7606,6 +8546,7 @@
             if (this.kvBack) return;
             if (!this.kvRich || this.kvGame) return this.hopChar(e);
             if (performance.now() - this._richAt < 1400) return;
+            this.sfx("splash");
             this.kvCoins = 0;
             if (prefersReducedMotion()) return this.yiKick();
             this.kvBack = true;
@@ -7616,6 +8557,14 @@
             }, 850);
           },
           swingLantern(e) {
+            this.sfx(
+              "lantern",
+              e &&
+                e.currentTarget &&
+                e.currentTarget.classList.contains("is-right")
+                ? 1
+                : 0,
+            );
             if (prefersReducedMotion()) return;
             e.currentTarget.firstElementChild.animate(
               [0, 20, -15, 10, -6, 3, 0].map((r) => ({
@@ -7751,10 +8700,11 @@
             this.relayReset();
             this.kvStats = stats;
             this.kvScore = stats.total;
-            // 通關時依序加上通關獎勵、湯匙獎勵
+            this.sfx(stats.clear ? "clear" : "over");
             clearTimeout(this._sumTimer);
             this.kvSumStep = stats.clear ? 0 : 2;
             const next = () => {
+              this.sfx("add");
               if (++this.kvSumStep < 2) this._sumTimer = setTimeout(next, 800);
             };
             if (stats.clear) this._sumTimer = setTimeout(next, 1000);
@@ -7836,11 +8786,12 @@
           },
           kvJump() {
             if (!this._kvRunner) return;
-            // 正在捲動或剛捲完，不要誤開遊戲
             if (!this.kvGame && performance.now() - (this._scrollAt || -1e3) < 500)
               return;
             if (!this.kvGame && this.kvPlayable) this.kvStartGame();
-            this._kvRunner.jump();
+            this._lastUserJump = performance.now();
+            const jumped = this._kvRunner.jump();
+            if (jumped) this.sfx("jump", jumped);
             this.kvIdle();
             this.kvStarted = true;
             this.kvPressed = true;
@@ -7854,8 +8805,39 @@
         mounted() {
           this.kvHistory = this.kvLoadScores();
           this._tick = () => (this.now = Date.now());
+          this._onVis = () => {
+            this._tick();
+            this._audio && this._audio.setHidden(document.hidden);
+          };
           this._clock = setInterval(this._tick, 3e4);
-          document.addEventListener("visibilitychange", this._tick);
+          document.addEventListener("visibilitychange", this._onVis);
+          this._audioUnlock = (e) => {
+            if (
+              e &&
+              e.target &&
+              e.target.closest &&
+              e.target.closest(".kv-audio-bar")
+            ) {
+              return;
+            }
+            if (!this.kvBgm) return;
+            const eng = this.audio();
+            if (!eng) return this._audioUnlockOff();
+            if (eng.ready()) return this._audioUnlockOff();
+            if (!this._bgmPrimed) {
+              this._bgmPrimed = true;
+              eng.setBgmState(this.bgmModeNow(), this.kvLeg);
+              eng.setBgmEnabled(true);
+            }
+            eng.unlock();
+          };
+          this._audioUnlockOff = () =>
+            ["pointerup", "click", "keydown"].forEach((k) =>
+              window.removeEventListener(k, this._audioUnlock),
+            );
+          ["pointerup", "click", "keydown"].forEach((k) =>
+            window.addEventListener(k, this._audioUnlock, { passive: true }),
+          );
           requestAnimationFrame(() => {
             this.placeSun();
             this.loadKvRunner();
@@ -7878,7 +8860,9 @@
           this._yi && cancelAnimationFrame(this._yi.raf);
           this._kvGone = true;
           clearInterval(this._clock);
-          document.removeEventListener("visibilitychange", this._tick);
+          document.removeEventListener("visibilitychange", this._onVis);
+          this._audioUnlockOff && this._audioUnlockOff();
+          this._audio && this._audio.destroy();
           this._kvRo && this._kvRo.disconnect();
           window.removeEventListener("resize", this.placeSun);
           document.fonts &&
